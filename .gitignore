@@ -33,6 +33,16 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Local secrets and signing material
+*.jks
+*.keystore
+*.p12
+*.pem
+google-services.json
+key.properties
+.env
+.env.*
+
 # Symbolication related
 app.*.symbols
 
