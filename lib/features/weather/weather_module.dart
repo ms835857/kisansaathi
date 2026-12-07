@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../core/placeholder_screen.dart';
 import '../../core/routes.dart';
+import 'weather_screen.dart';
 
 Future<void> initWeather() async {}
 
 final Map<String, WidgetBuilder> weatherRoutes = {
-  Routes.weather: (_) => const PlaceholderScreen('Weather', 'موسم'),
+  Routes.weather: (_) => const WeatherScreen(),
 };
