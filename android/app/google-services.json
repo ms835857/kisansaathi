@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "350085126255",
+    "project_id": "kisansaathi-ec4cc",
+    "storage_bucket": "kisansaathi-ec4cc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:350085126255:android:c040aa2b47e60015db559a",
+        "android_client_info": {
+          "package_name": "pk.edu.au.kisansaathi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgN2JUUrqdmTUKeLRto4AI24rnG0NiSdU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
