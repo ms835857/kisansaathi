@@ -16,6 +16,7 @@ void main() {
     testData = await Directory.systemTemp.createTemp('kisansaathi-fields-');
     Hive.init(testData.path);
     await Hive.openBox<Map>('fields');
+    await Hive.openBox<Map>('tasks');
   });
 
   tearDownAll(() async {
@@ -53,5 +54,22 @@ void main() {
       navigator.pop();
       await tester.pumpAndSettle();
     }
+  });
+
+  testWidgets('home shows an unfinished task dated today', (tester) async {
+    await tester.runAsync(() async {
+      await Hive.box<Map>('tasks').put('today-test', {
+        'date': DateTime.now().toIso8601String(),
+        'done': false,
+        'en': 'Inspect wheat',
+        'ur': 'گندم دیکھیں',
+      });
+    });
+    await tester.pumpWidget(ChangeNotifierProvider(
+      create: (_) => LanguageState(),
+      child: const KisanSaathiApp(),
+    ));
+    expect(find.text('Inspect wheat'), findsOneWidget);
+    expect(find.text('Sample data'), findsOneWidget);
   });
 }
