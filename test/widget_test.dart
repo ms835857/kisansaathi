@@ -1,11 +1,28 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:kisansaathi/core/language.dart';
 import 'package:kisansaathi/core/routes.dart';
 import 'package:kisansaathi/main.dart';
 
 void main() {
+  late Directory testData;
+
+  setUpAll(() async {
+    // Widget tests skip main(), so open the same box used by Fields.
+    testData = await Directory.systemTemp.createTemp('kisansaathi-fields-');
+    Hive.init(testData.path);
+    await Hive.openBox<Map>('fields');
+  });
+
+  tearDownAll(() async {
+    await Hive.close();
+    await testData.delete(recursive: true);
+  });
+
   testWidgets('home opens weather placeholder', (tester) async {
     await tester.pumpWidget(
       ChangeNotifierProvider(
