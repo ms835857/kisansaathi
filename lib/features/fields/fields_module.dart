@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
 import '../../core/services.dart';
-import '../../core/placeholder_screen.dart';
 import '../../core/routes.dart';
+import 'crop_guide_screen.dart';
 import 'field_store.dart';
 import 'fields_screen.dart';
 
@@ -14,5 +14,5 @@ Future<void> initFields() async {
 
 final Map<String, WidgetBuilder> fieldsRoutes = {
   Routes.fields: (_) => const FieldsScreen(),
-  Routes.cropGuide: (_) => const PlaceholderScreen('Crop guide', 'فصل کی رہنمائی'),
+  Routes.cropGuide: (_) => const CropGuideScreen(),
 };

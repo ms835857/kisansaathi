@@ -1,0 +1,42 @@
+[
+  {
+    "id": "wheat",
+    "name": {"en": "Wheat", "ur": "گندم"},
+    "season": {"en": "Winter (Rabi)", "ur": "سردی (ربیع)"},
+    "sowingTime": {"en": "Punjab: mainly November; timing varies by area and variety.", "ur": "پنجاب: عموماً نومبر؛ علاقہ اور قسم کے لحاظ سے وقت بدلتا ہے۔"},
+    "care": {"en": "Use recommended seed, check weeds, and irrigate according to soil and weather.", "ur": "تجویز کردہ بیج استعمال کریں، جڑی بوٹیاں دیکھیں اور مٹی اور موسم کے مطابق آبپاشی کریں۔"},
+    "diseases": [{"en": "Rust", "ur": "کنگی"}],
+    "tasks": [{"type": "inspection", "en": "Inspect the field for weeds and disease", "ur": "جڑی بوٹیوں اور بیماری کے لیے کھیت دیکھیں"}],
+    "source": "https://agripunjab.gov.pk/system/files/Agri%20Recomm%2001112026.pdf"
+  },
+  {
+    "id": "tomato",
+    "name": {"en": "Tomato", "ur": "ٹماٹر"},
+    "season": {"en": "Cool-season nursery in Punjab", "ur": "پنجاب میں ٹھنڈے موسم کی نرسری"},
+    "sowingTime": {"en": "Punjab varieties differ; some nurseries start in late October.", "ur": "پنجاب میں قسم کے لحاظ سے فرق ہے؛ بعض نرسریاں اکتوبر کے آخر میں شروع ہوتی ہیں۔"},
+    "care": {"en": "Keep plants spaced and water at the base; inspect leaves regularly.", "ur": "پودوں میں مناسب فاصلہ رکھیں، جڑوں کے پاس پانی دیں اور پتے باقاعدگی سے دیکھیں۔"},
+    "diseases": [{"en": "Early blight", "ur": "اگیتی جھلساؤ"}, {"en": "Late blight", "ur": "پچھیتی جھلساؤ"}],
+    "tasks": [{"type": "inspection", "en": "Inspect leaves for spots", "ur": "پتوں پر دھبے دیکھیں"}],
+    "source": "https://agripunjab.gov.pk/node/9631"
+  },
+  {
+    "id": "potato",
+    "name": {"en": "Potato", "ur": "آلو"},
+    "season": {"en": "Autumn and winter in Punjab", "ur": "پنجاب میں خزاں اور سردی"},
+    "sowingTime": {"en": "Many Punjab varieties: second half of October.", "ur": "پنجاب کی کئی اقسام: اکتوبر کا دوسرا نصف۔"},
+    "care": {"en": "Use healthy seed tubers and inspect plants in cool, humid weather.", "ur": "صحت مند بیج آلو استعمال کریں اور ٹھنڈے مرطوب موسم میں پودے دیکھیں۔"},
+    "diseases": [{"en": "Early blight", "ur": "اگیتی جھلساؤ"}, {"en": "Late blight", "ur": "پچھیتی جھلساؤ"}],
+    "tasks": [{"type": "inspection", "en": "Inspect leaves for blight", "ur": "پتوں پر جھلساؤ دیکھیں"}],
+    "source": "https://agripunjab.gov.pk/node/9632"
+  },
+  {
+    "id": "corn",
+    "name": {"en": "Corn (maize)", "ur": "مکئی"},
+    "season": {"en": "Spring or Kharif in Punjab", "ur": "پنجاب میں بہار یا خریف"},
+    "sowingTime": {"en": "Spring: mid-January to February; Kharif: July to early August.", "ur": "بہار: وسط جنوری تا فروری؛ خریف: جولائی تا اوائل اگست۔"},
+    "care": {"en": "Choose recommended seed and check soil moisture and leaves regularly.", "ur": "تجویز کردہ بیج چنیں اور مٹی کی نمی اور پتے باقاعدگی سے دیکھیں۔"},
+    "diseases": [{"en": "Common rust", "ur": "عام کنگی"}],
+    "tasks": [{"type": "inspection", "en": "Inspect leaves and soil moisture", "ur": "پتے اور مٹی کی نمی دیکھیں"}],
+    "source": "https://agripunjab.gov.pk/system/files/Maize-Cultivation-with-HEIS.pdf"
+  }
+]
