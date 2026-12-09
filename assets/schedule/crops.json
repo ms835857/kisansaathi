@@ -6,7 +6,7 @@
     "sowingTime": {"en": "Punjab: mainly November; timing varies by area and variety.", "ur": "پنجاب: عموماً نومبر؛ علاقہ اور قسم کے لحاظ سے وقت بدلتا ہے۔"},
     "care": {"en": "Use recommended seed, check weeds, and irrigate according to soil and weather.", "ur": "تجویز کردہ بیج استعمال کریں، جڑی بوٹیاں دیکھیں اور مٹی اور موسم کے مطابق آبپاشی کریں۔"},
     "diseases": [{"en": "Rust", "ur": "کنگی"}],
-    "tasks": [{"type": "inspection", "en": "Inspect the field for weeds and disease", "ur": "جڑی بوٹیوں اور بیماری کے لیے کھیت دیکھیں"}],
+    "tasks": [{"type": "irrigation", "day": 21, "en": "Check whether first irrigation is needed (wheat after maize, cotton or sugarcane)", "ur": "دیکھیں پہلی آبپاشی کی ضرورت ہے یا نہیں (مکئی، کپاس یا گنے کے بعد گندم)", "source": "https://agripunjab.gov.pk/system/files/Ziratnama%201st%20January%202026.pdf"}],
     "source": "https://agripunjab.gov.pk/system/files/Agri%20Recomm%2001112026.pdf"
   },
   {
@@ -16,7 +16,7 @@
     "sowingTime": {"en": "Punjab varieties differ; some nurseries start in late October.", "ur": "پنجاب میں قسم کے لحاظ سے فرق ہے؛ بعض نرسریاں اکتوبر کے آخر میں شروع ہوتی ہیں۔"},
     "care": {"en": "Keep plants spaced and water at the base; inspect leaves regularly.", "ur": "پودوں میں مناسب فاصلہ رکھیں، جڑوں کے پاس پانی دیں اور پتے باقاعدگی سے دیکھیں۔"},
     "diseases": [{"en": "Early blight", "ur": "اگیتی جھلساؤ"}, {"en": "Late blight", "ur": "پچھیتی جھلساؤ"}],
-    "tasks": [{"type": "inspection", "en": "Inspect leaves for spots", "ur": "پتوں پر دھبے دیکھیں"}],
+    "tasks": [{"type": "inspection", "day": 35, "en": "Check nursery seedlings for transplant readiness; timing varies by variety", "ur": "نرسری کے پودے منتقلی کے لیے چیک کریں؛ وقت قسم کے لحاظ سے بدلتا ہے", "source": "https://agripunjab.gov.pk/node/9631"}],
     "source": "https://agripunjab.gov.pk/node/9631"
   },
   {
@@ -26,7 +26,7 @@
     "sowingTime": {"en": "Many Punjab varieties: second half of October.", "ur": "پنجاب کی کئی اقسام: اکتوبر کا دوسرا نصف۔"},
     "care": {"en": "Use healthy seed tubers and inspect plants in cool, humid weather.", "ur": "صحت مند بیج آلو استعمال کریں اور ٹھنڈے مرطوب موسم میں پودے دیکھیں۔"},
     "diseases": [{"en": "Early blight", "ur": "اگیتی جھلساؤ"}, {"en": "Late blight", "ur": "پچھیتی جھلساؤ"}],
-    "tasks": [{"type": "inspection", "en": "Inspect leaves for blight", "ur": "پتوں پر جھلساؤ دیکھیں"}],
+    "tasks": [{"type": "inspection", "day": 0, "en": "Check seed tubers at sowing", "ur": "بوائی کے وقت بیج آلو چیک کریں", "source": "https://agripunjab.gov.pk/node/9632"}],
     "source": "https://agripunjab.gov.pk/node/9632"
   },
   {
@@ -36,7 +36,7 @@
     "sowingTime": {"en": "Spring: mid-January to February; Kharif: July to early August.", "ur": "بہار: وسط جنوری تا فروری؛ خریف: جولائی تا اوائل اگست۔"},
     "care": {"en": "Choose recommended seed and check soil moisture and leaves regularly.", "ur": "تجویز کردہ بیج چنیں اور مٹی کی نمی اور پتے باقاعدگی سے دیکھیں۔"},
     "diseases": [{"en": "Common rust", "ur": "عام کنگی"}],
-    "tasks": [{"type": "inspection", "en": "Inspect leaves and soil moisture", "ur": "پتے اور مٹی کی نمی دیکھیں"}],
+    "tasks": [{"type": "inspection", "day": 20, "en": "Check maize growth and soil moisture after the initial stage", "ur": "ابتدائی مرحلے کے بعد مکئی کی بڑھوتری اور مٹی کی نمی دیکھیں", "source": "https://agripunjab.gov.pk/system/files/Maize-Cultivation-with-HEIS.pdf"}],
     "source": "https://agripunjab.gov.pk/system/files/Maize-Cultivation-with-HEIS.pdf"
   }
 ]

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
 import 'field_store.dart';
+import '../schedule/task_store.dart';
 
 class FieldsScreen extends StatefulWidget {
   const FieldsScreen({super.key});
@@ -19,6 +20,7 @@ class _FieldsScreenState extends State<FieldsScreen> {
   DateTime? _sowingDate;
   bool _saving = false;
   bool _invalid = false;
+  bool _taskError = false;
 
   @override
   void dispose() {
@@ -50,10 +52,18 @@ class _FieldsScreenState extends State<FieldsScreen> {
       _saving = true;
       _invalid = false;
     });
-    await fieldStore.add(
+    final id = await fieldStore.add(
       name: _name.text.trim(), area: area, soilType: _soil.text.trim(),
       crop: _crop, sowingDate: _sowingDate!,
     );
+    try {
+      await taskStore.ensureForField(
+          id, _name.text.trim(), _crop, _sowingDate!);
+      _taskError = false;
+    } catch (_) {
+      // The field stays saved; startup can retry task generation.
+      _taskError = true;
+    }
     if (!mounted) return;
     _name.clear();
     _area.clear();
@@ -62,6 +72,28 @@ class _FieldsScreenState extends State<FieldsScreen> {
       _sowingDate = null;
       _saving = false;
     });
+  }
+
+  Future<void> _deleteField(String id) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(tr(dialogContext, 'Delete field?', 'کھیت حذف کریں؟')),
+        content: Text(tr(dialogContext,
+            'Its tasks and reminders will also be removed.',
+            'اس کے کام اور یاد دہانیاں بھی حذف ہو جائیں گی۔')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text(tr(dialogContext, 'Cancel', 'منسوخ کریں'))),
+          TextButton(onPressed: () => Navigator.pop(dialogContext, true),
+              child: Text(tr(dialogContext, 'Delete', 'حذف کریں'))),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await taskStore.removeField(id);
+    await fieldStore.delete(id);
+    if (mounted) setState(() {});
   }
 
   @override
@@ -102,6 +134,9 @@ class _FieldsScreenState extends State<FieldsScreen> {
           if (_invalid) Text(tr(context,
             'Fill every field and enter an area greater than zero.',
             'تمام خانے بھریں اور صفر سے زیادہ رقبہ درج کریں۔')),
+          if (_taskError) Text(tr(context,
+            'Field saved, but tasks could not be created. Restart to retry.',
+            'کھیت محفوظ ہوا، مگر کام نہ بن سکے۔ دوبارہ کھول کر کوشش کریں۔')),
           ElevatedButton(
             onPressed: _saving ? null : _save,
             child: Text(tr(context, 'Save field', 'کھیت محفوظ کریں')),
@@ -117,6 +152,11 @@ class _FieldsScreenState extends State<FieldsScreen> {
                   '${tr(context, 'acres', 'ایکڑ')}'),
               onTap: () => Navigator.pushNamed(context, Routes.cropGuide,
                   arguments: field.cropId),
+              trailing: IconButton(
+                tooltip: tr(context, 'Delete field', 'کھیت حذف کریں'),
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => _deleteField(field.id),
+              ),
             ),
         ],
       ),
