@@ -4,6 +4,7 @@ class Routes {
   static const fields = '/fields';
   static const cropGuide = '/crop-guide';
   static const schedule = '/schedule';
+  static const watering = '/watering';
   static const scan = '/scan';
   static const weather = '/weather';
   static const mandi = '/mandi';

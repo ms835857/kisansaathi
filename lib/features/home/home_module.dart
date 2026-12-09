@@ -43,6 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
       (Routes.fields, tr(context, 'Fields', 'کھیت')),
       (Routes.cropGuide, tr(context, 'Crop guide', 'فصل کی رہنمائی')),
       (Routes.schedule, tr(context, 'Schedule', 'شیڈول')),
+      (Routes.watering, tr(context, 'Watering timer', 'آبپاشی کا ٹائمر')),
       (Routes.scan, tr(context, 'Disease scan', 'بیماری کی جانچ')),
       (Routes.weather, tr(context, 'Weather', 'موسم')),
       (Routes.mandi, tr(context, 'Mandi rates', 'منڈی کے نرخ')),

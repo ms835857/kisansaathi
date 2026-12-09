@@ -5,6 +5,7 @@ import '../fields/field_store.dart';
 import 'schedule_screen.dart';
 import 'task_notifications.dart';
 import 'task_store.dart';
+import 'watering_screen.dart';
 
 Future<void> initSchedule() async {
   await taskNotifications.init();
@@ -18,4 +19,5 @@ Future<void> initSchedule() async {
 
 final Map<String, WidgetBuilder> scheduleRoutes = {
   Routes.schedule: (_) => const ScheduleScreen(),
+  Routes.watering: (_) => const WateringScreen(),
 };

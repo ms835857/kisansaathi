@@ -31,6 +31,8 @@ void main() {
         child: const KisanSaathiApp(),
       ),
     );
+    await tester.ensureVisible(find.text('Weather'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Weather'));
     await tester.pumpAndSettle();
     expect(find.text('Sample screen. Feature coming soon.'), findsOneWidget);
@@ -45,6 +47,7 @@ void main() {
     final navigator = tester.state<NavigatorState>(find.byType(Navigator));
     for (final route in [
       Routes.login, Routes.fields, Routes.cropGuide, Routes.schedule,
+      Routes.watering,
       Routes.scan, Routes.weather, Routes.mandi, Routes.expenses,
       Routes.experts, Routes.map, Routes.store, Routes.settings, Routes.voice,
     ]) {
