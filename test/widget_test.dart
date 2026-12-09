@@ -17,6 +17,7 @@ void main() {
     Hive.init(testData.path);
     await Hive.openBox<Map>('fields');
     await Hive.openBox<Map>('tasks');
+    await Hive.openBox<String>('watering_timer');
   });
 
   tearDownAll(() async {
@@ -74,5 +75,20 @@ void main() {
     ));
     expect(find.text('Inspect wheat'), findsOneWidget);
     expect(find.text('Sample data'), findsOneWidget);
+  });
+
+  testWidgets('watering screen restores a saved running timer', (tester) async {
+    await tester.runAsync(() async {
+      await Hive.box<String>('watering_timer').put('end',
+          DateTime.now().add(const Duration(minutes: 2)).toIso8601String());
+    });
+    await tester.pumpWidget(ChangeNotifierProvider(
+      create: (_) => LanguageState(),
+      child: const KisanSaathiApp(startRoute: Routes.watering),
+    ));
+    expect(find.text('Running'), findsOneWidget);
+    expect(find.text('Stop'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox()); // Dispose the screen's ticker.
+    await tester.runAsync(() => Hive.box<String>('watering_timer').delete('end'));
   });
 }

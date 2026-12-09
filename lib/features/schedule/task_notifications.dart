@@ -2,6 +2,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'watering_config.dart';
+
 class TaskNotifications {
   final _plugin = FlutterLocalNotificationsPlugin();
   late final tz.Location _karachi;
@@ -59,6 +61,31 @@ class TaskNotifications {
     );
     return true;
   }
+
+  Future<bool> scheduleWateringEnd(DateTime end) async {
+    if (!await requestPermission()) return false;
+    final when = tz.TZDateTime.from(end, _karachi);
+    if (!when.isAfter(tz.TZDateTime.now(_karachi))) return false;
+    await _plugin.zonedSchedule(
+      id: wateringNotificationId,
+      title: 'KisanSaathi / کسان ساتھی',
+      body: 'Watering timer finished / آبپاشی کا وقت مکمل ہوا',
+      scheduledDate: when,
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'watering_timer', 'Watering timer',
+          channelDescription: 'Simulated watering timer reminders',
+          importance: Importance.high,
+        ),
+      ),
+      // Inexact scheduling needs no exact-alarm permission.
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+    );
+    return true;
+  }
+
+  Future<void> cancelWateringEnd() =>
+      _plugin.cancel(id: wateringNotificationId);
 
   Future<void> cancel(int id) => _plugin.cancel(id: id);
 }
