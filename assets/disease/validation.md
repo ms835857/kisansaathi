@@ -8,18 +8,22 @@ The local holdout check used the exported LiteRT model, center square crop, 224 
 
 | Class | Correct of 5 |
 | --- | ---: |
-| Tomato early blight | 0 |
-| Tomato late blight | 2 |
+| Tomato early blight | 4 |
+| Tomato late blight | 3 |
 | Tomato healthy | 5 |
 | Potato early blight | 4 |
 | Potato late blight | 5 |
 | Potato healthy | 5 |
 | Corn common rust | 5 |
 | Corn healthy | 5 |
-| **Total** | **31/40 (77.5%)** |
+| **Total** | **36/40 (90%)** |
 
-Tomato early blight is a known failure in this model. Some wrong predictions were above 70% confidence, so the confidence rule is not a safety guarantee. This model is for a student demonstration and does not diagnose all crop problems. PlantVillage has plain backgrounds; real field photos need separate testing. Wheat is not included.
+The first exported label order was reversed for tomato early and late blight. A diagnostic check of 50 further unused images from each class showed 48/50 early-blight images called late blight and 43/50 late-blight images called early blight. Swapping the first two lines in `labels.txt` corrected the output mapping. After correction, the same diagnostic images scored 48/50 early blight and 43/50 late blight. The 36/40 result above is a post-correction check; the label correction was informed by those images, so it is not a fresh independent final estimate.
 
-Own phone photos: **not tested yet**. Saad asked to build the APK first and connect the phone later. Record each phone photo's expected class, predicted class, confidence, and lighting/background conditions when that test happens.
+A separate post-correction check used another 50 original images from each tomato class, excluding training, the five reserved holdouts, and the diagnostic images. It scored **48/50 tomato early blight** and **47/50 tomato late blight**. These images were selected after the label correction and were not used to choose it.
+
+One tomato early-blight holdout is still classified as healthy with high confidence, including on Saad's Android phone. The 70% confidence rule is not a safety guarantee. This model is for a student demonstration and does not diagnose all crop problems. PlantVillage has plain backgrounds; real field photos need separate testing. Wheat is not included.
+
+Android phone test on 11 December 2026, RMX3834, initial APK before the label correction: tomato early-blight holdout `000.jpg` was wrongly shown as healthy at 100%; corn common-rust holdout `000.jpg` was correctly shown as common rust at 100%. The gallery picker, model loading, result text, and sample shop/expert navigation worked. The camera opened and returned without taking a photo. A fresh photo of a real leaf was **not tested** because no leaf was available. Record the crop, expected condition, predicted class, confidence, and lighting/background conditions when one becomes available.
 
 Care text is general guidance adapted from [University of Minnesota Extension: early blight](https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato), [late blight](https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight), and [corn common rust](https://extension.umn.edu/agriculture/crop-production/corn/common-rust-on-corn). Shop queries are sample search terms, not product or dosage recommendations. Confirm any treatment with a local expert and the product label.

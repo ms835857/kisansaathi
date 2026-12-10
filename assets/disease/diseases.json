@@ -13,9 +13,9 @@
   },
   "Tomato_healthy": {
     "crop": "tomato", "healthy": true, "medicine": "",
-    "name": {"en": "Tomato leaf looks healthy", "ur": "ٹماٹر کا پتہ صحت مند لگتا ہے"},
+    "name": {"en": "No listed tomato disease detected", "ur": "ٹماٹر کی شامل بیماریوں کا پتا نہیں چلا"},
     "cause": {"en": "No supported disease pattern detected in this photo.", "ur": "اس تصویر میں شامل بیماریوں کی علامت نظر نہیں آئی۔"},
-    "treatment": {"en": "Keep monitoring the plant; a photo cannot rule out every problem.", "ur": "پودے کی نگرانی جاری رکھیں؛ تصویر ہر مسئلہ رد نہیں کر سکتی۔"}
+    "treatment": {"en": "A photo can miss disease. If you see spots or wilting, ask an expert.", "ur": "تصویر میں بیماری چھوٹ سکتی ہے۔ دھبے یا مرجھاؤ ہو تو ماہر سے پوچھیں۔"}
   },
   "Potato_Early_blight": {
     "crop": "potato", "healthy": false, "medicine": "fungicide",
@@ -31,9 +31,9 @@
   },
   "Potato_healthy": {
     "crop": "potato", "healthy": true, "medicine": "",
-    "name": {"en": "Potato leaf looks healthy", "ur": "آلو کا پتہ صحت مند لگتا ہے"},
+    "name": {"en": "No listed potato disease detected", "ur": "آلو کی شامل بیماریوں کا پتا نہیں چلا"},
     "cause": {"en": "No supported disease pattern detected in this photo.", "ur": "اس تصویر میں شامل بیماریوں کی علامت نظر نہیں آئی۔"},
-    "treatment": {"en": "Keep monitoring the plant; a photo cannot rule out every problem.", "ur": "پودے کی نگرانی جاری رکھیں؛ تصویر ہر مسئلہ رد نہیں کر سکتی۔"}
+    "treatment": {"en": "A photo can miss disease. If you see spots or wilting, ask an expert.", "ur": "تصویر میں بیماری چھوٹ سکتی ہے۔ دھبے یا مرجھاؤ ہو تو ماہر سے پوچھیں۔"}
   },
   "Corn_Common_rust": {
     "crop": "corn", "healthy": false, "medicine": "corn rust treatment",
@@ -43,8 +43,8 @@
   },
   "Corn_healthy": {
     "crop": "corn", "healthy": true, "medicine": "",
-    "name": {"en": "Corn leaf looks healthy", "ur": "مکئی کا پتہ صحت مند لگتا ہے"},
+    "name": {"en": "No listed corn disease detected", "ur": "مکئی کی شامل بیماریوں کا پتا نہیں چلا"},
     "cause": {"en": "No supported disease pattern detected in this photo.", "ur": "اس تصویر میں شامل بیماریوں کی علامت نظر نہیں آئی۔"},
-    "treatment": {"en": "Keep monitoring the plant; a photo cannot rule out every problem.", "ur": "پودے کی نگرانی جاری رکھیں؛ تصویر ہر مسئلہ رد نہیں کر سکتی۔"}
+    "treatment": {"en": "A photo can miss disease. If you see spots or wilting, ask an expert.", "ur": "تصویر میں بیماری چھوٹ سکتی ہے۔ دھبے یا مرجھاؤ ہو تو ماہر سے پوچھیں۔"}
   }
 }

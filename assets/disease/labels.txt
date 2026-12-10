@@ -1,5 +1,5 @@
-0 Tomato_Early_blight
-1 Tomato_Late_blight
+0 Tomato_Late_blight
+1 Tomato_Early_blight
 2 Tomato_healthy
 3 Potato_Early_blight
 4 Potato_Late_blight
