@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../core/placeholder_screen.dart';
 import '../../core/routes.dart';
+import 'disease_screen.dart';
 
 Future<void> initDisease() async {}
 
 final Map<String, WidgetBuilder> diseaseRoutes = {
-  Routes.scan: (_) => const PlaceholderScreen('Disease scan', 'بیماری کی جانچ'),
+  Routes.scan: (_) => const DiseaseScreen(),
 };

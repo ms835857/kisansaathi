@@ -1,0 +1,50 @@
+{
+  "Tomato_Early_blight": {
+    "crop": "tomato", "healthy": false, "medicine": "fungicide",
+    "name": {"en": "Tomato early blight", "ur": "ٹماٹر کا ابتدائی جھلساؤ"},
+    "cause": {"en": "A fungal leaf disease, usually caused by Alternaria species.", "ur": "پتوں کی پھپھوندی کی بیماری، عموماً الٹرنیریا سے۔"},
+    "treatment": {"en": "Remove badly affected leaves, water at the base, and improve airflow. Ask a local expert if treatment is needed.", "ur": "زیادہ متاثرہ پتے ہٹائیں، جڑ میں پانی دیں اور ہوا کا گزر بہتر کریں۔ دوا کی ضرورت مقامی ماہر سے پوچھیں۔"}
+  },
+  "Tomato_Late_blight": {
+    "crop": "tomato", "healthy": false, "medicine": "late blight treatment",
+    "name": {"en": "Tomato late blight", "ur": "ٹماٹر کا آخری جھلساؤ"},
+    "cause": {"en": "Phytophthora infestans, a water mold that spreads quickly in wet conditions.", "ur": "فائٹوفتھورا انفیسٹنز، جو نمی میں تیزی سے پھیلتا ہے۔"},
+    "treatment": {"en": "Keep leaves dry and seek expert advice promptly. Remove severely infected plants as advised locally.", "ur": "پتے خشک رکھیں اور جلد ماہر سے مشورہ کریں۔ مقامی ہدایت کے مطابق شدید متاثرہ پودے ہٹائیں۔"}
+  },
+  "Tomato_healthy": {
+    "crop": "tomato", "healthy": true, "medicine": "",
+    "name": {"en": "Tomato leaf looks healthy", "ur": "ٹماٹر کا پتہ صحت مند لگتا ہے"},
+    "cause": {"en": "No supported disease pattern detected in this photo.", "ur": "اس تصویر میں شامل بیماریوں کی علامت نظر نہیں آئی۔"},
+    "treatment": {"en": "Keep monitoring the plant; a photo cannot rule out every problem.", "ur": "پودے کی نگرانی جاری رکھیں؛ تصویر ہر مسئلہ رد نہیں کر سکتی۔"}
+  },
+  "Potato_Early_blight": {
+    "crop": "potato", "healthy": false, "medicine": "fungicide",
+    "name": {"en": "Potato early blight", "ur": "آلو کا ابتدائی جھلساؤ"},
+    "cause": {"en": "A fungal leaf disease, usually caused by Alternaria species.", "ur": "پتوں کی پھپھوندی کی بیماری، عموماً الٹرنیریا سے۔"},
+    "treatment": {"en": "Remove affected leaves, keep foliage dry, and improve airflow. Ask a local expert about control.", "ur": "متاثرہ پتے ہٹائیں، پتے خشک رکھیں اور ہوا کا گزر بہتر کریں۔ علاج کے لیے مقامی ماہر سے پوچھیں۔"}
+  },
+  "Potato_Late_blight": {
+    "crop": "potato", "healthy": false, "medicine": "late blight treatment",
+    "name": {"en": "Potato late blight", "ur": "آلو کا آخری جھلساؤ"},
+    "cause": {"en": "Phytophthora infestans, a water mold affecting leaves and tubers.", "ur": "فائٹوفتھورا انفیسٹنز، جو پتوں اور آلوؤں کو متاثر کرتا ہے۔"},
+    "treatment": {"en": "Keep leaves dry and seek expert advice promptly. Follow local guidance for infected plants and tubers.", "ur": "پتے خشک رکھیں اور جلد ماہر سے مشورہ کریں۔ متاثرہ پودوں اور آلوؤں کے لیے مقامی ہدایت لیں۔"}
+  },
+  "Potato_healthy": {
+    "crop": "potato", "healthy": true, "medicine": "",
+    "name": {"en": "Potato leaf looks healthy", "ur": "آلو کا پتہ صحت مند لگتا ہے"},
+    "cause": {"en": "No supported disease pattern detected in this photo.", "ur": "اس تصویر میں شامل بیماریوں کی علامت نظر نہیں آئی۔"},
+    "treatment": {"en": "Keep monitoring the plant; a photo cannot rule out every problem.", "ur": "پودے کی نگرانی جاری رکھیں؛ تصویر ہر مسئلہ رد نہیں کر سکتی۔"}
+  },
+  "Corn_Common_rust": {
+    "crop": "corn", "healthy": false, "medicine": "corn rust treatment",
+    "name": {"en": "Corn common rust", "ur": "مکئی کا عام زنگ"},
+    "cause": {"en": "Puccinia sorghi, a rust fungus that makes brown leaf pustules.", "ur": "پکسینیا سورغی پھپھوندی، جو پتوں پر بھورے دھبے بناتی ہے۔"},
+    "treatment": {"en": "Monitor spread and ask a local expert. Resistant corn varieties are the main prevention for future crops.", "ur": "پھیلاؤ دیکھیں اور مقامی ماہر سے پوچھیں۔ آئندہ فصلوں کے لیے مزاحم اقسام اہم بچاؤ ہیں۔"}
+  },
+  "Corn_healthy": {
+    "crop": "corn", "healthy": true, "medicine": "",
+    "name": {"en": "Corn leaf looks healthy", "ur": "مکئی کا پتہ صحت مند لگتا ہے"},
+    "cause": {"en": "No supported disease pattern detected in this photo.", "ur": "اس تصویر میں شامل بیماریوں کی علامت نظر نہیں آئی۔"},
+    "treatment": {"en": "Keep monitoring the plant; a photo cannot rule out every problem.", "ur": "پودے کی نگرانی جاری رکھیں؛ تصویر ہر مسئلہ رد نہیں کر سکتی۔"}
+  }
+}
