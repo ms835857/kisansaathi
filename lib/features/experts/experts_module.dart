@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/language.dart';
 import '../../core/routes.dart';
+import 'expert_detail_screen.dart';
 
 Future<void> initExperts() async {}
 
@@ -123,6 +124,11 @@ class _ExpertsScreenState extends State<ExpertsScreen> {
                 ),
               for (final expert in matches)
                 ListTile(
+                  onTap: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) => ExpertDetailScreen(expert: expert),
+                    ),
+                  ),
                   title: Text(
                     tr(
                       context,
