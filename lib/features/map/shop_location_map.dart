@@ -1,79 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/language.dart';
 import 'map_config.dart';
 import 'map_location_layer.dart';
+import 'map_place_details.dart';
 
 class ShopLocationMap extends StatelessWidget {
   const ShopLocationMap({super.key, required this.places});
 
   final List<Map<String, Object?>> places;
 
-  Future<void> _openLink(BuildContext context, Uri uri, String failure) async {
-    try {
-      if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
-    } on PlatformException {
-      // Android can fail when no installed app handles the link.
-    }
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(failure)));
-  }
-
-  Future<void> _showPlace(
-    BuildContext context,
-    Map<String, Object?> place,
-    LatLng point,
-    String failure,
-  ) async {
-    final directions = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        scrollable: true,
-        title: Text(
-          tr(context, place['nameEn'] as String, place['nameUr'] as String),
-        ),
-        content: Text(
-          tr(
-            context,
-            place['addressEn'] as String,
-            place['addressUr'] as String,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(tr(context, 'Close', 'بند کریں')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(tr(context, 'Directions', 'راستہ دیکھیں')),
-          ),
-        ],
-      ),
-    );
-    if (directions != true || !context.mounted) return;
-
-    // Use a coordinate search so the maps app can select the destination.
-    final uri = Uri(
-      scheme: 'geo',
-      path: '0,0',
-      query: 'q=${point.latitude},${point.longitude}',
-    );
-    await _openLink(context, uri, failure);
-  }
-
   @override
   Widget build(BuildContext context) {
-    final directionsFailure = tr(
-      context,
-      'Could not open directions.',
-      'راستہ نہیں کھل سکا۔',
-    );
     final markers = <Marker>[];
     for (final place in places) {
       final lat = place['lat'] as num?;
@@ -97,8 +37,7 @@ class ShopLocationMap extends StatelessWidget {
             child: Semantics(
               button: true,
               child: GestureDetector(
-                onTap: () =>
-                    _showPlace(context, place, point, directionsFailure),
+                onTap: () => showMapPlaceDetails(context, place, point),
                 child: CircleAvatar(
                   backgroundColor: isAdviceOffice
                       ? Colors.indigo.shade900
@@ -146,8 +85,11 @@ class ShopLocationMap extends StatelessWidget {
           child: Material(
             color: Theme.of(context).colorScheme.surface,
             child: InkWell(
-              onTap: () =>
-                  _openLink(context, Uri.parse(mapCopyrightUrl), creditFailure),
+              onTap: () => openMapLink(
+                context,
+                Uri.parse(mapCopyrightUrl),
+                creditFailure,
+              ),
               child: Padding(
                 padding: const EdgeInsets.all(4),
                 child: Text(

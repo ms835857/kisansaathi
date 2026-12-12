@@ -9,6 +9,7 @@
     "sourceUrl": "https://landway.pk/dealers/",
     "lat": 33.5665,
     "lng": 73.138167,
+    "phone": "+92512374523",
     "coordinateSourceUrl": "https://landway.pk/dealers/"
   },
   {
@@ -57,6 +58,7 @@
     "sourceUrl": "https://www.babunursery.com/contact",
     "lat": 33.673061,
     "lng": 73.047043,
+    "phone": "+923214070000",
     "coordinateSourceUrl": "https://www.babunursery.com/contact"
   },
   {
@@ -87,6 +89,7 @@
     "sourceUrl": "https://ictadministration.gov.pk/agriculture-department/",
     "lat": 33.66601,
     "lng": 73.00967,
+    "phone": "+92519108385",
     "coordinateSourceUrl": "https://mapcarta.com/N7408407385"
   }
 ]
