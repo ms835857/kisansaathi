@@ -1,0 +1,83 @@
+[
+  {
+    "id": "awan-garden-centre",
+    "type": "shop",
+    "nameEn": "Awan Garden Centre",
+    "nameUr": "اعوان گارڈن سینٹر",
+    "addressEn": "Shop 1, China Plaza, PWD Road, Pakistan Town Phase 2, Islamabad",
+    "addressUr": "دکان 1، چائنا پلازہ، پی ڈبلیو ڈی روڈ، پاکستان ٹاؤن فیز 2، اسلام آباد",
+    "sourceUrl": "https://landway.pk/dealers/"
+  },
+  {
+    "id": "capital-garden-centre",
+    "type": "shop",
+    "nameEn": "Capital Garden Centre",
+    "nameUr": "کیپیٹل گارڈن سینٹر",
+    "addressEn": "PWD Road, Pakistan Town Phase 2, Islamabad",
+    "addressUr": "پی ڈبلیو ڈی روڈ، پاکستان ٹاؤن فیز 2، اسلام آباد",
+    "sourceUrl": "https://landway.pk/dealers/"
+  },
+  {
+    "id": "capital-greens-nursery",
+    "type": "shop",
+    "nameEn": "Capital Greens Nursery",
+    "nameUr": "کیپیٹل گرینز نرسری",
+    "addressEn": "Kahuta Road, near RHC Hospital, Sihala, Islamabad",
+    "addressUr": "کہوٹہ روڈ، آر ایچ سی ہسپتال کے قریب، سہالہ، اسلام آباد",
+    "sourceUrl": "https://capitalgreensnursery.com/contact-us/"
+  },
+  {
+    "id": "evergreen-nursery-farm",
+    "type": "shop",
+    "nameEn": "Evergreen Nursery Farm",
+    "nameUr": "ایورگرین نرسری فارم",
+    "addressEn": "Plot 11, Nursery Market, H-9/3, Islamabad",
+    "addressUr": "پلاٹ 11، نرسری مارکیٹ، ایچ 9/3، اسلام آباد",
+    "sourceUrl": "https://worldagriculturedirectory.com/evergreen-nursery-farm/"
+  },
+  {
+    "id": "haryali-markaz-madina-agro",
+    "type": "shop",
+    "nameEn": "Haryali Markaz (Madina Agro Services)",
+    "nameUr": "ہریالی مرکز (مدینہ ایگرو سروسز)",
+    "addressEn": "Rahemo Chowk, Lathrar Road, Islamabad",
+    "addressUr": "رحیمو چوک، لہتراڑ روڈ، اسلام آباد",
+    "sourceUrl": "https://agritas.com.pk/"
+  },
+  {
+    "id": "pak-thai-nursery",
+    "type": "shop",
+    "nameEn": "Pak Thai Nursery (Babu Nursery)",
+    "nameUr": "پاک تھائی نرسری (بابو نرسری)",
+    "addressEn": "PTV-2 Road, opposite HBL, H-9/3, Islamabad",
+    "addressUr": "پی ٹی وی 2 روڈ، ایچ بی ایل کے سامنے، ایچ 9/3، اسلام آباد",
+    "sourceUrl": "https://www.babunursery.com/contact"
+  },
+  {
+    "id": "rw-greenland",
+    "type": "shop",
+    "nameEn": "RW Greenland",
+    "nameUr": "آر ڈبلیو گرین لینڈ",
+    "addressEn": "Shop 98, Greenland Plaza, Street 9, Pakistan Town Phase 2, Islamabad",
+    "addressUr": "دکان 98، گرین لینڈ پلازہ، گلی 9، پاکستان ٹاؤن فیز 2، اسلام آباد",
+    "sourceUrl": "https://landway.pk/dealers/"
+  },
+  {
+    "id": "the-green-impex",
+    "type": "shop",
+    "nameEn": "The Green Impex",
+    "nameUr": "دی گرین امپیکس",
+    "addressEn": "13 Hashim Plaza, F-8 Markaz, Islamabad",
+    "addressUr": "13 ہاشم پلازہ، ایف 8 مرکز، اسلام آباد",
+    "sourceUrl": "https://www.greenimpex.co/contact"
+  },
+  {
+    "id": "ict-agriculture-department",
+    "type": "expert",
+    "nameEn": "ICT Agriculture Department",
+    "nameUr": "آئی سی ٹی محکمہ زراعت",
+    "addressEn": "ICT Administration Complex, Mauve Area, G-11/4, Islamabad",
+    "addressUr": "آئی سی ٹی انتظامی کمپلیکس، موو ایریا، جی 11/4، اسلام آباد",
+    "sourceUrl": "https://ictadministration.gov.pk/agriculture-department/"
+  }
+]
