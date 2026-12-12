@@ -6,7 +6,7 @@ Mobile Computing semester project. This is a **demo MVP**, not a product.
 |---|---|---|---|
 | Saad | Linux | `01_SAAD.md` | Setup, integration, login, home, fields, schedule, disease AI |
 | Amna Munawar | Windows | `02_AMNA.md` | Weather, mandi rates, expenses, offline banner |
-| Memona | Windows | `03_MEMONA.md` | Experts, map, store, language and settings, voice |
+| AIn ul Noor | Windows | `03_Ain.md` | Experts, map, store, language and settings, voice |
 
 ## 1. Scope decisions (agree on these before coding)
 
@@ -33,12 +33,12 @@ lib/
   features/
     auth/ home/ fields/ schedule/ disease/      Saad
     weather/ mandi/ expense/ offline/           Amna
-    experts/ map/ store/ settings/ voice/       Memona
+    experts/ map/ store/ settings/ voice/       AIn ul Noor
 assets/
   schedule/ disease/        Saad
   weather/ mandi/           Amna
-  experts/ shops/ store/ fonts/  Memona
-docs/                       viva_saad.md, viva_amna.md, viva_memona.md
+  experts/ shops/ store/ fonts/  AIn ul Noor
+docs/                       viva_saad.md, viva_amna.md, viva_ain_ul_noor.md
 pubspec.yaml, android/      Saad only
 ```
 
@@ -77,7 +77,7 @@ abstract class NotificationService {     // Saad implements
   Future<void> showNow(int id, String title, String body);
 }
 
-abstract class ShopNavigator {           // Memona implements
+abstract class ShopNavigator {           // AIn ul Noor implements
   void openStore(BuildContext context, {String? query});
   void openExperts(BuildContext context, {String? cropId});
 }
@@ -109,7 +109,7 @@ final Map<String, WidgetBuilder> weatherRoutes = {
 
 `main.dart` calls every `init...()` and merges every `...Routes` map. After day 1 it should rarely change.
 
-Language also lives in `core` (Saad creates it, Memona's settings screen uses it):
+Language also lives in `core` (Saad creates it, AIn ul Noor's settings screen uses it):
 
 ```dart
 // lib/core/language.dart
@@ -132,9 +132,9 @@ Notification IDs: Saad uses 1-9999, Amna 10000-19999.
 ## 4. Git workflow
 
 - One **private** GitHub repo. `main` must always build.
-- Branch names: `saad/schedule`, `amna/weather`, `memona/map`.
+- Branch names: `saad/schedule`, `amna/weather`, `ain-ul-noor/map`.
 - Commit after each small working step, with a clear message: `weather: add rain alert rule`.
-- Open a pull request into `main`. Saad reviews teammates; Amna or Memona reviews Saad.
+- Open a pull request into `main`. Saad reviews teammates; Amna or AIn ul Noor reviews Saad.
 - **Merge at least twice a week.** Never leave all integration to the last days.
 
 Daily routine:

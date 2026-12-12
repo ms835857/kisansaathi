@@ -20,7 +20,7 @@ flutter pub add flutter_localizations --sdk=flutter
 ```
 
 5. In `AndroidManifest.xml` add permissions: `INTERNET`, `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION`, `RECORD_AUDIO`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`. Follow the READMEs of `flutter_local_notifications` (desugaring, receivers), `url_launcher` (`<queries>` for dial, WhatsApp, maps) and `speech_to_text` (`<queries>` entry).
-6. Declare every asset folder in `pubspec.yaml`, plus `assets/fonts/` for the Urdu font Memona will add. Put a placeholder file in empty folders.
+6. Declare every asset folder in `pubspec.yaml`, plus `assets/fonts/` for the Urdu font AIn ul Noor will add. Put a placeholder file in empty folders.
 7. Add `.gitattributes`, `.gitignore`, `AGENTS.md`, `README.md` (with your exact Flutter version).
 
 **Done when:** a blank app runs on your phone and both teammates can clone and run it.
@@ -31,7 +31,7 @@ Create `core/contracts.dart`, `services.dart`, `routes.dart`, `language.dart`, `
 
 - Fake weather returns fixed values. Fake fields returns one tomato field.
 - Fake notification prints to the console. Fake shop shows a SnackBar.
-- Create a placeholder screen and `<feature>_module.dart` for **every** feature, including Amna's and Memona's. They then only edit their own folders.
+- Create a placeholder screen and `<feature>_module.dart` for **every** feature, including Amna's and AIn ul Noor's. They then only edit their own folders.
 - `main.dart`: init Hive, call each `init...()`, merge routes, provide `LanguageState`, and set `locale`, `supportedLocales` and localization delegates so Urdu becomes right-to-left.
 
 **Done when:** all routes open and you have pushed to `main`.

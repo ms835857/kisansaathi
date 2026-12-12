@@ -1,6 +1,6 @@
-# Memona: Experts, Map, Store, Language, Voice (Windows)
+# AIn ul Noor: Experts, Map, Store, Language, Voice (Windows)
 
-Read `00_TEAM_GUIDE.md` first. Your folders: `lib/features/{experts,map,store,settings,voice}`, `assets/{experts,shops,store,fonts}`, `docs/viva_memona.md`.
+Read `00_TEAM_GUIDE.md` first. Your folders: `lib/features/{experts,map,store,settings,voice}`, `assets/{experts,shops,store,fonts}`, `docs/viva_ain_ul_noor.md`.
 
 ## Setup (once)
 
@@ -9,7 +9,7 @@ Read `00_TEAM_GUIDE.md` first. Your folders: `lib/features/{experts,map,store,se
 3. Enable Developer Mode in Windows settings (Flutter plugins need it). Enable USB debugging on your phone; install your phone's USB driver if it is not detected.
 4. Clone into a short path: `C:\dev\kisansaathi`. Then `flutter pub get` and `flutter run`.
 5. Run `cd android` then `.\gradlew signingReport` and send Saad your SHA-1 and SHA-256.
-6. `git checkout -b memona/experts`
+6. `git checkout -b ain-ul-noor/experts`
 
 Wait for Saad's skeleton before coding. Do not edit `pubspec.yaml`, `android/` or `lib/core`.
 
@@ -84,7 +84,7 @@ Ask Saad for the medicine names in `diseases.json` and add them to product `keyw
 ## AI prompts to start with
 
 ```
-Read AGENTS.md, 00_TEAM_GUIDE.md and 03_MEMONA.md. I am Memona.
+Read AGENTS.md, 00_TEAM_GUIDE.md and 03_Ain.md. I am AIn ul Noor.
 Do only Task 1. Explain the plan simply, then wait for ok.
 ```
 
