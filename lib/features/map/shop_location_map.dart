@@ -12,24 +12,67 @@ class ShopLocationMap extends StatelessWidget {
 
   final List<Map<String, Object?>> places;
 
-  Future<void> _openCredit(BuildContext context, String failure) async {
+  Future<void> _openLink(BuildContext context, Uri uri, String failure) async {
     try {
-      if (await launchUrl(
-        Uri.parse(mapCopyrightUrl),
-        mode: LaunchMode.externalApplication,
-      )) {
-        return;
-      }
+      if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
     } on PlatformException {
-      // Android can fail when no browser is available.
+      // Android can fail when no installed app handles the link.
     }
     if (!context.mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(failure)));
   }
 
+  Future<void> _showPlace(
+    BuildContext context,
+    Map<String, Object?> place,
+    LatLng point,
+    String failure,
+  ) async {
+    final directions = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        scrollable: true,
+        title: Text(
+          tr(context, place['nameEn'] as String, place['nameUr'] as String),
+        ),
+        content: Text(
+          tr(
+            context,
+            place['addressEn'] as String,
+            place['addressUr'] as String,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(tr(context, 'Close', 'بند کریں')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(tr(context, 'Directions', 'راستہ دیکھیں')),
+          ),
+        ],
+      ),
+    );
+    if (directions != true || !context.mounted) return;
+
+    // Use a coordinate search so the maps app can select the destination.
+    final uri = Uri(
+      scheme: 'geo',
+      path: '0,0',
+      query: 'q=${point.latitude},${point.longitude}',
+    );
+    await _openLink(context, uri, failure);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final directionsFailure = tr(
+      context,
+      'Could not open directions.',
+      'راستہ نہیں کھل سکا۔',
+    );
     final markers = <Marker>[];
     for (final place in places) {
       final lat = place['lat'] as num?;
@@ -38,9 +81,10 @@ class ShopLocationMap extends StatelessWidget {
       if (lat == null || lng == null) continue;
 
       final isAdviceOffice = place['type'] == 'expert';
+      final point = LatLng(lat.toDouble(), lng.toDouble());
       markers.add(
         Marker(
-          point: LatLng(lat.toDouble(), lng.toDouble()),
+          point: point,
           width: 36,
           height: 36,
           child: Tooltip(
@@ -49,13 +93,20 @@ class ShopLocationMap extends StatelessWidget {
               place['nameEn'] as String,
               place['nameUr'] as String,
             ),
-            child: CircleAvatar(
-              backgroundColor: isAdviceOffice
-                  ? Colors.indigo.shade900
-                  : Colors.green.shade900,
-              foregroundColor: Colors.white,
-              child: Icon(
-                isAdviceOffice ? Icons.agriculture : Icons.storefront,
+            child: Semantics(
+              button: true,
+              child: GestureDetector(
+                onTap: () =>
+                    _showPlace(context, place, point, directionsFailure),
+                child: CircleAvatar(
+                  backgroundColor: isAdviceOffice
+                      ? Colors.indigo.shade900
+                      : Colors.green.shade900,
+                  foregroundColor: Colors.white,
+                  child: Icon(
+                    isAdviceOffice ? Icons.agriculture : Icons.storefront,
+                  ),
+                ),
               ),
             ),
           ),
@@ -93,7 +144,8 @@ class ShopLocationMap extends StatelessWidget {
           child: Material(
             color: Theme.of(context).colorScheme.surface,
             child: InkWell(
-              onTap: () => _openCredit(context, creditFailure),
+              onTap: () =>
+                  _openLink(context, Uri.parse(mapCopyrightUrl), creditFailure),
               child: Padding(
                 padding: const EdgeInsets.all(4),
                 child: Text(
