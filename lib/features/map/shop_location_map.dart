@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/language.dart';
 import 'map_config.dart';
+import 'map_location_layer.dart';
 
 class ShopLocationMap extends StatelessWidget {
   const ShopLocationMap({super.key, required this.places});
@@ -139,6 +140,7 @@ class ShopLocationMap extends StatelessWidget {
           panBuffer: 0,
         ),
         MarkerLayer(markers: markers),
+        const MapLocationLayer(),
         Align(
           alignment: Alignment.bottomRight,
           child: Material(
