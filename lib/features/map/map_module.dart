@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/language.dart';
 import '../../core/routes.dart';
+import 'shop_location_map.dart';
 
 Future<void> initMap() async {}
 
@@ -23,11 +24,10 @@ class _ShopDirectoryScreenState extends State<ShopDirectoryScreen> {
   // Keep the same load when the language switches and the screen rebuilds.
   late final _places = _loadPlaces();
 
-  Future<List<Map<String, String>>> _loadPlaces() async {
+  Future<List<Map<String, Object?>>> _loadPlaces() async {
     // A bundled file keeps the directory available without internet.
     final json = await rootBundle.loadString('assets/shops/shops.json');
-    final rows = jsonDecode(json) as List;
-    return [for (final row in rows) Map<String, String>.from(row as Map)];
+    return List<Map<String, Object?>>.from(jsonDecode(json) as List);
   }
 
   @override
@@ -54,35 +54,40 @@ class _ShopDirectoryScreenState extends State<ShopDirectoryScreen> {
           if (places == null) {
             return const Center(child: CircularProgressIndicator());
           }
-          return ListView.builder(
-            itemCount: places.length,
-            itemBuilder: (context, index) {
-              final place = places[index];
-              final isAdviceOffice = place['type'] == 'expert';
-              final type = isAdviceOffice
-                  ? tr(
-                      context,
-                      'Agricultural advice office',
-                      'زرعی مشورے کا دفتر',
-                    )
-                  : tr(context, 'Shop', 'دکان');
-              final address = tr(
-                context,
-                place['addressEn']!,
-                place['addressUr']!,
-              );
-              return ListTile(
-                leading: Icon(
-                  isAdviceOffice ? Icons.agriculture : Icons.storefront,
-                ),
-                title: Text(tr(context, place['nameEn']!, place['nameUr']!)),
-                subtitle: Text('$type\n$address'),
-                isThreeLine: true,
-              );
-            },
+          return Column(
+            children: [
+              Expanded(child: ShopLocationMap(places: places)),
+              Expanded(child: _directory(places)),
+            ],
           );
         },
       ),
+    );
+  }
+
+  Widget _directory(List<Map<String, Object?>> places) {
+    return ListView.builder(
+      itemCount: places.length,
+      itemBuilder: (context, index) {
+        final place = places[index];
+        final isAdviceOffice = place['type'] == 'expert';
+        final type = isAdviceOffice
+            ? tr(context, 'Agricultural advice office', 'زرعی مشورے کا دفتر')
+            : tr(context, 'Shop', 'دکان');
+        final address = tr(
+          context,
+          place['addressEn'] as String,
+          place['addressUr'] as String,
+        );
+        return ListTile(
+          leading: Icon(isAdviceOffice ? Icons.agriculture : Icons.storefront),
+          title: Text(
+            tr(context, place['nameEn'] as String, place['nameUr'] as String),
+          ),
+          subtitle: Text('$type\n$address'),
+          isThreeLine: true,
+        );
+      },
     );
   }
 }

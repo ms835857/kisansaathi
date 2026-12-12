@@ -6,7 +6,10 @@
     "nameUr": "اعوان گارڈن سینٹر",
     "addressEn": "Shop 1, China Plaza, PWD Road, Pakistan Town Phase 2, Islamabad",
     "addressUr": "دکان 1، چائنا پلازہ، پی ڈبلیو ڈی روڈ، پاکستان ٹاؤن فیز 2، اسلام آباد",
-    "sourceUrl": "https://landway.pk/dealers/"
+    "sourceUrl": "https://landway.pk/dealers/",
+    "lat": 33.5665,
+    "lng": 73.138167,
+    "coordinateSourceUrl": "https://landway.pk/dealers/"
   },
   {
     "id": "capital-garden-centre",
@@ -51,7 +54,10 @@
     "nameUr": "پاک تھائی نرسری (بابو نرسری)",
     "addressEn": "PTV-2 Road, opposite HBL, H-9/3, Islamabad",
     "addressUr": "پی ٹی وی 2 روڈ، ایچ بی ایل کے سامنے، ایچ 9/3، اسلام آباد",
-    "sourceUrl": "https://www.babunursery.com/contact"
+    "sourceUrl": "https://www.babunursery.com/contact",
+    "lat": 33.673061,
+    "lng": 73.047043,
+    "coordinateSourceUrl": "https://www.babunursery.com/contact"
   },
   {
     "id": "rw-greenland",
@@ -78,6 +84,9 @@
     "nameUr": "آئی سی ٹی محکمہ زراعت",
     "addressEn": "ICT Administration Complex, Mauve Area, G-11/4, Islamabad",
     "addressUr": "آئی سی ٹی انتظامی کمپلیکس، موو ایریا، جی 11/4، اسلام آباد",
-    "sourceUrl": "https://ictadministration.gov.pk/agriculture-department/"
+    "sourceUrl": "https://ictadministration.gov.pk/agriculture-department/",
+    "lat": 33.66601,
+    "lng": 73.00967,
+    "coordinateSourceUrl": "https://mapcarta.com/N7408407385"
   }
 ]
