@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/language.dart';
+import '../settings/settings_urdu_theme.dart';
 import 'experts_config.dart';
 
 class ExpertDetailScreen extends StatelessWidget {
@@ -66,55 +67,57 @@ class ExpertDetailScreen extends StatelessWidget {
         ? null
         : Uri.https(expertsWhatsAppHost, '/$number');
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          tr(context, expert['nameEn'] as String, expert['nameUr'] as String),
+    return SettingsUrduTheme(
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            tr(context, expert['nameEn'] as String, expert['nameUr'] as String),
+          ),
         ),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(tr(context, 'Sample contact', 'نمونہ رابطہ')),
-          ListTile(
-            title: Text(tr(context, 'Specialty', 'مہارت')),
-            subtitle: Text(
-              tr(
-                context,
-                expert['specialityEn'] as String,
-                expert['specialityUr'] as String,
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(tr(context, 'Sample contact', 'نمونہ رابطہ')),
+            ListTile(
+              title: Text(tr(context, 'Specialty', 'مہارت')),
+              subtitle: Text(
+                tr(
+                  context,
+                  expert['specialityEn'] as String,
+                  expert['specialityUr'] as String,
+                ),
               ),
             ),
-          ),
-          ListTile(
-            title: Text(tr(context, 'City', 'شہر')),
-            subtitle: Text(
-              tr(
-                context,
-                expert['cityEn'] as String,
-                expert['cityUr'] as String,
+            ListTile(
+              title: Text(tr(context, 'City', 'شہر')),
+              subtitle: Text(
+                tr(
+                  context,
+                  expert['cityEn'] as String,
+                  expert['cityUr'] as String,
+                ),
               ),
             ),
-          ),
-          ListTile(
-            title: Text(tr(context, 'Phone', 'فون')),
-            subtitle: Text(
-              phone,
-              textDirection: TextDirection.ltr,
-              textAlign: TextAlign.left,
+            ListTile(
+              title: Text(tr(context, 'Phone', 'فون')),
+              subtitle: Text(
+                phone,
+                textDirection: TextDirection.ltr,
+                textAlign: TextAlign.left,
+              ),
             ),
-          ),
-          FilledButton(
-            onPressed: () =>
-                _openContact(context, callUrl, unavailable, failed),
-            child: Text(tr(context, 'Call', 'کال کریں')),
-          ),
-          OutlinedButton(
-            onPressed: () =>
-                _openContact(context, whatsappUrl, unavailable, failed),
-            child: Text(tr(context, 'WhatsApp', 'واٹس ایپ')),
-          ),
-        ],
+            FilledButton(
+              onPressed: () =>
+                  _openContact(context, callUrl, unavailable, failed),
+              child: Text(tr(context, 'Call', 'کال کریں')),
+            ),
+            OutlinedButton(
+              onPressed: () =>
+                  _openContact(context, whatsappUrl, unavailable, failed),
+              child: Text(tr(context, 'WhatsApp', 'واٹس ایپ')),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -7,22 +7,29 @@ import 'map_config.dart';
 import 'map_location_layer.dart';
 import 'map_place_details.dart';
 
+LatLng? mapPointForPlace(Map<String, Object?> place) {
+  final lat = place['lat'] as num?;
+  final lng = place['lng'] as num?;
+  return lat == null || lng == null
+      ? null
+      : LatLng(lat.toDouble(), lng.toDouble());
+}
+
 class ShopLocationMap extends StatelessWidget {
-  const ShopLocationMap({super.key, required this.places});
+  const ShopLocationMap({super.key, required this.places, this.focus});
 
   final List<Map<String, Object?>> places;
+  final LatLng? focus;
 
   @override
   Widget build(BuildContext context) {
     final markers = <Marker>[];
     for (final place in places) {
-      final lat = place['lat'] as num?;
-      final lng = place['lng'] as num?;
+      final point = mapPointForPlace(place);
       // Addresses without a verified coordinate stay in the offline list.
-      if (lat == null || lng == null) continue;
+      if (point == null) continue;
 
       final isAdviceOffice = place['type'] == 'expert';
-      final point = LatLng(lat.toDouble(), lng.toDouble());
       markers.add(
         Marker(
           point: point,
@@ -61,10 +68,10 @@ class ShopLocationMap extends StatelessWidget {
     );
     return FlutterMap(
       options: MapOptions(
-        initialCenter: mapDefaultCenter,
-        initialZoom: mapDefaultZoom,
+        initialCenter: focus ?? mapDefaultCenter,
+        initialZoom: focus == null ? mapDefaultZoom : mapUserLocationZoom,
         maxZoom: mapMaxZoom,
-        initialCameraFit: markers.length > 1
+        initialCameraFit: focus == null && markers.length > 1
             ? CameraFit.coordinates(
                 coordinates: [for (final marker in markers) marker.point],
                 padding: const EdgeInsets.all(40),

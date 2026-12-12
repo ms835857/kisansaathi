@@ -8,7 +8,7 @@ import '../../core/language.dart';
 Future<void> showMapPlaceDetails(
   BuildContext context,
   Map<String, Object?> place,
-  LatLng point,
+  LatLng? point,
 ) async {
   final phone = place['phone'] as String?;
   await showDialog<void>(
@@ -64,18 +64,19 @@ Future<void> showMapPlaceDetails(
                   open(Uri(scheme: 'tel', path: phone), callFailure),
               child: Text(tr(dialogContext, 'Call', 'کال کریں')),
             ),
-          FilledButton(
-            onPressed: () => open(
-              // Use a coordinate search so the maps app can select the destination.
-              Uri(
-                scheme: 'geo',
-                path: '0,0',
-                query: 'q=${point.latitude},${point.longitude}',
+          if (point != null)
+            FilledButton(
+              onPressed: () => open(
+                // Use a coordinate search so the maps app can select the destination.
+                Uri(
+                  scheme: 'geo',
+                  path: '0,0',
+                  query: 'q=${point.latitude},${point.longitude}',
+                ),
+                directionsFailure,
               ),
-              directionsFailure,
+              child: Text(tr(dialogContext, 'Directions', 'راستہ دیکھیں')),
             ),
-            child: Text(tr(dialogContext, 'Directions', 'راستہ دیکھیں')),
-          ),
         ],
       );
     },

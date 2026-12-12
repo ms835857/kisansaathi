@@ -1,98 +1,32 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 
-import '../../core/language.dart';
+import '../../core/contracts.dart';
 import '../../core/routes.dart';
+import '../../core/services.dart';
+import 'store_config.dart';
+import 'store_screen.dart';
 
-Future<void> initStore() async {}
+Future<void> initStore() async {
+  await Hive.openBox<Map>(storeOrdersBox);
+  Services.shop = _StoreNavigator();
+}
+
+class _StoreNavigator implements ShopNavigator {
+  @override
+  void openStore(BuildContext context, {String? query}) {
+    Navigator.pushNamed(context, Routes.store, arguments: query);
+  }
+
+  @override
+  void openExperts(BuildContext context, {String? cropId}) {
+    Navigator.pushNamed(context, Routes.experts, arguments: cropId);
+  }
+}
 
 final Map<String, WidgetBuilder> storeRoutes = {
-  Routes.store: (_) => const StoreScreen(),
+  Routes.store: (context) {
+    final query = ModalRoute.settingsOf(context)?.arguments;
+    return StoreScreen(initialQuery: query is String ? query : '');
+  },
 };
-
-class StoreScreen extends StatefulWidget {
-  const StoreScreen({super.key});
-
-  @override
-  State<StoreScreen> createState() => _StoreScreenState();
-}
-
-class _StoreScreenState extends State<StoreScreen> {
-  // Keep the bundled catalogue available as the language changes.
-  late final _products = _loadProducts();
-
-  Future<List<Map<String, Object?>>> _loadProducts() async {
-    final json = await rootBundle.loadString('assets/store/products.json');
-    return List<Map<String, Object?>>.from(jsonDecode(json) as List);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final categories = {
-      'seed': tr(context, 'Seeds', 'بیج'),
-      'fertilizer': tr(context, 'Fertilizer', 'کھاد'),
-      'medicine': tr(context, 'Plant medicine', 'پودوں کی دوا'),
-      'tool': tr(context, 'Tools', 'اوزار'),
-    };
-
-    return Scaffold(
-      appBar: AppBar(title: Text(tr(context, 'Store', 'دکان'))),
-      body: FutureBuilder(
-        future: _products,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(
-              child: Text(
-                tr(
-                  context,
-                  'Could not load the catalogue.',
-                  'مصنوعات کی فہرست لوڈ نہیں ہو سکی۔',
-                ),
-              ),
-            );
-          }
-          final products = snapshot.data;
-          if (products == null) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          return Column(
-            children: [
-              ListTile(
-                title: Text(
-                  tr(
-                    context,
-                    'Demo products and prices',
-                    'نمونہ مصنوعات اور قیمتیں',
-                  ),
-                ),
-              ),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: products.length,
-                  itemBuilder: (context, index) {
-                    final product = products[index];
-                    final price = product['price'] as int;
-                    return ListTile(
-                      title: Text(
-                        tr(
-                          context,
-                          product['nameEn'] as String,
-                          product['nameUr'] as String,
-                        ),
-                      ),
-                      subtitle: Text(categories[product['category']]!),
-                      trailing: Text(tr(context, 'PKR $price', '$price روپے')),
-                    );
-                  },
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}

@@ -5,16 +5,23 @@ import 'package:flutter/services.dart';
 
 import '../../core/language.dart';
 import '../../core/routes.dart';
+import '../settings/settings_urdu_theme.dart';
+import 'map_place_details.dart';
 import 'shop_location_map.dart';
 
 Future<void> initMap() async {}
 
 final Map<String, WidgetBuilder> mapRoutes = {
-  Routes.map: (_) => const ShopDirectoryScreen(),
+  Routes.map: (context) {
+    final shopId = ModalRoute.settingsOf(context)?.arguments;
+    return ShopDirectoryScreen(initialShopId: shopId is String ? shopId : null);
+  },
 };
 
 class ShopDirectoryScreen extends StatefulWidget {
-  const ShopDirectoryScreen({super.key});
+  const ShopDirectoryScreen({super.key, this.initialShopId});
+
+  final String? initialShopId;
 
   @override
   State<ShopDirectoryScreen> createState() => _ShopDirectoryScreenState();
@@ -32,35 +39,48 @@ class _ShopDirectoryScreenState extends State<ShopDirectoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(tr(context, 'Shops and advice', 'دکانیں اور زرعی مشورہ')),
-      ),
-      body: FutureBuilder(
-        future: _places,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(
-              child: Text(
-                tr(
-                  context,
-                  'Could not load places.',
-                  'مقامات کی فہرست لوڈ نہیں ہو سکی۔',
+    return SettingsUrduTheme(
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(tr(context, 'Shops and advice', 'دکانیں اور زرعی مشورہ')),
+        ),
+        body: FutureBuilder(
+          future: _places,
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return Center(
+                child: Text(
+                  tr(
+                    context,
+                    'Could not load places.',
+                    'مقامات کی فہرست لوڈ نہیں ہو سکی۔',
+                  ),
                 ),
-              ),
+              );
+            }
+            final places = snapshot.data;
+            if (places == null) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            final selected = places
+                .where((place) => place['id'] == widget.initialShopId)
+                .firstOrNull;
+            final directory = selected == null
+                ? places
+                : [selected, ...places.where((place) => place != selected)];
+            return Column(
+              children: [
+                Expanded(
+                  child: ShopLocationMap(
+                    places: places,
+                    focus: selected == null ? null : mapPointForPlace(selected),
+                  ),
+                ),
+                Expanded(child: _directory(directory)),
+              ],
             );
-          }
-          final places = snapshot.data;
-          if (places == null) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          return Column(
-            children: [
-              Expanded(child: ShopLocationMap(places: places)),
-              Expanded(child: _directory(places)),
-            ],
-          );
-        },
+          },
+        ),
       ),
     );
   }
@@ -80,6 +100,9 @@ class _ShopDirectoryScreenState extends State<ShopDirectoryScreen> {
           place['addressUr'] as String,
         );
         return ListTile(
+          selected: place['id'] == widget.initialShopId,
+          onTap: () =>
+              showMapPlaceDetails(context, place, mapPointForPlace(place)),
           leading: Icon(isAdviceOffice ? Icons.agriculture : Icons.storefront),
           title: Text(
             tr(context, place['nameEn'] as String, place['nameUr'] as String),

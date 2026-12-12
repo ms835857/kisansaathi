@@ -37,7 +37,11 @@
     "nameUr": "ایورگرین نرسری فارم",
     "addressEn": "Plot 11, Nursery Market, H-9/3, Islamabad",
     "addressUr": "پلاٹ 11، نرسری مارکیٹ، ایچ 9/3، اسلام آباد",
-    "sourceUrl": "https://worldagriculturedirectory.com/evergreen-nursery-farm/"
+    "sourceUrl": "https://worldagriculturedirectory.com/evergreen-nursery-farm/",
+    "lat": 33.67778,
+    "lng": 73.0514963,
+    "phone": "+92514437255",
+    "coordinateSourceUrl": "https://rentechdigital.com/smartscraper/business-report-details/pakistan/islamabad-capital-territory/list-of-landscape-designers-in-islamabad"
   },
   {
     "id": "haryali-markaz-madina-agro",
@@ -77,7 +81,11 @@
     "nameUr": "دی گرین امپیکس",
     "addressEn": "13 Hashim Plaza, F-8 Markaz, Islamabad",
     "addressUr": "13 ہاشم پلازہ، ایف 8 مرکز، اسلام آباد",
-    "sourceUrl": "https://www.greenimpex.co/contact"
+    "sourceUrl": "https://www.greenimpex.co/contact",
+    "lat": 33.7112375,
+    "lng": 73.0402969,
+    "phone": "+923005017797",
+    "coordinateSourceUrl": "https://www.waze.com/live-map/directions/pk/islamabad-capital-territory/islamabad/hashim-plaza-shop-no-2?to=place.ChIJGbary1K-3zgRWJOJu17hYzk"
   },
   {
     "id": "ict-agriculture-department",
