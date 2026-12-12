@@ -1,0 +1,74 @@
+[
+  {
+    "id": "wheat-seed",
+    "nameEn": "Wheat seeds",
+    "nameUr": "گندم کے بیج",
+    "category": "seed",
+    "price": 600,
+    "shopIds": ["the-green-impex", "haryali-markaz-madina-agro"],
+    "keywords": ["wheat", "gandum", "گندم", "بیج"]
+  },
+  {
+    "id": "tomato-seed",
+    "nameEn": "Tomato seeds",
+    "nameUr": "ٹماٹر کے بیج",
+    "category": "seed",
+    "price": 180,
+    "shopIds": ["awan-garden-centre", "the-green-impex"],
+    "keywords": ["tomato", "tamatar", "ٹماٹر", "بیج"]
+  },
+  {
+    "id": "garden-compost",
+    "nameEn": "Garden compost",
+    "nameUr": "باغ کی کمپوسٹ کھاد",
+    "category": "fertilizer",
+    "price": 350,
+    "shopIds": ["capital-greens-nursery", "pak-thai-nursery"],
+    "keywords": ["compost", "organic", "کمپوسٹ", "کھاد"]
+  },
+  {
+    "id": "npk-fertilizer",
+    "nameEn": "NPK fertilizer",
+    "nameUr": "این پی کے کھاد",
+    "category": "fertilizer",
+    "price": 750,
+    "shopIds": ["haryali-markaz-madina-agro"],
+    "keywords": ["npk", "fertilizer", "khaad", "کھاد"]
+  },
+  {
+    "id": "copper-fungicide",
+    "nameEn": "Copper fungicide",
+    "nameUr": "تانبے کی پھپھوندی کش دوا",
+    "category": "medicine",
+    "price": 950,
+    "shopIds": ["haryali-markaz-madina-agro"],
+    "keywords": ["copper", "fungicide", "fungal", "late blight treatment", "corn rust treatment", "پھپھوندی", "دوا"]
+  },
+  {
+    "id": "plant-biofungicide",
+    "nameEn": "Plant biofungicide",
+    "nameUr": "پودوں کی حیاتیاتی پھپھوندی کش دوا",
+    "category": "medicine",
+    "price": 1100,
+    "shopIds": ["haryali-markaz-madina-agro"],
+    "keywords": ["biofungicide", "fungicide", "حیاتیاتی", "پھپھوندی", "دوا"]
+  },
+  {
+    "id": "pruning-shears",
+    "nameEn": "Pruning shears",
+    "nameUr": "کٹائی کی قینچی",
+    "category": "tool",
+    "price": 1250,
+    "shopIds": ["awan-garden-centre", "capital-garden-centre"],
+    "keywords": ["pruning", "shears", "cutter", "کٹائی", "قینچی"]
+  },
+  {
+    "id": "watering-can",
+    "nameEn": "Watering can",
+    "nameUr": "پانی دینے کا فوارہ",
+    "category": "tool",
+    "price": 850,
+    "shopIds": ["awan-garden-centre", "pak-thai-nursery"],
+    "keywords": ["watering", "can", "irrigation", "پانی", "فوارہ"]
+  }
+]
