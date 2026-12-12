@@ -1,0 +1,24 @@
+[
+  {
+    "id": "e1",
+    "nameEn": "Sample Expert A",
+    "nameUr": "نمونہ ماہر الف",
+    "specialityEn": "Tomato diseases",
+    "specialityUr": "ٹماٹر کی بیماریاں",
+    "crops": ["tomato", "potato"],
+    "cityEn": "Islamabad",
+    "cityUr": "اسلام آباد",
+    "phone": "0000-0000000"
+  },
+  {
+    "id": "e2",
+    "nameEn": "Sample Expert B",
+    "nameUr": "نمونہ ماہر ب",
+    "specialityEn": "Wheat crop care",
+    "specialityUr": "گندم کی فصل کی دیکھ بھال",
+    "crops": ["wheat"],
+    "cityEn": "Islamabad",
+    "cityUr": "اسلام آباد",
+    "phone": "0000-0000000"
+  }
+]
