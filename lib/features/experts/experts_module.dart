@@ -22,10 +22,26 @@ class ExpertsScreen extends StatefulWidget {
 class _ExpertsScreenState extends State<ExpertsScreen> {
   // Keep the same load when switching languages rebuilds the screen.
   late final _experts = _loadExperts();
+  String _query = '';
+  String _crop = '';
 
   Future<List<Map<String, Object?>>> _loadExperts() async {
     final json = await rootBundle.loadString('assets/experts/experts.json');
     return List<Map<String, Object?>>.from(jsonDecode(json) as List<Object?>);
+  }
+
+  bool _matchesFilters(Map<String, Object?> expert) {
+    final crops = expert['crops'] as List;
+    if (_crop.isNotEmpty && !crops.contains(_crop)) return false;
+
+    // Match both translations so search works regardless of the app language.
+    final fields = [
+      expert['nameEn'] as String,
+      expert['nameUr'] as String,
+      expert['specialityEn'] as String,
+      expert['specialityUr'] as String,
+    ];
+    return fields.any((text) => text.toLowerCase().contains(_query));
   }
 
   @override
@@ -50,12 +66,62 @@ class _ExpertsScreenState extends State<ExpertsScreen> {
           if (experts == null) {
             return const Center(child: CircularProgressIndicator());
           }
+          final matches = experts.where(_matchesFilters).toList();
+          final cropLabels = {
+            '': tr(context, 'All crops', 'تمام فصلیں'),
+            'wheat': tr(context, 'Wheat', 'گندم'),
+            'tomato': tr(context, 'Tomato', 'ٹماٹر'),
+            'potato': tr(context, 'Potato', 'آلو'),
+            'corn': tr(context, 'Corn', 'مکئی'),
+          };
           return ListView(
             children: [
               ListTile(
                 title: Text(tr(context, 'Sample contacts', 'نمونہ رابطے')),
               ),
-              for (final expert in experts)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: TextField(
+                  decoration: InputDecoration(
+                    labelText: tr(
+                      context,
+                      'Search experts',
+                      'ماہرین تلاش کریں',
+                    ),
+                    prefixIcon: const Icon(Icons.search),
+                  ),
+                  onChanged: (text) {
+                    setState(() => _query = text.trim().toLowerCase());
+                  },
+                ),
+              ),
+              ListTile(
+                title: Text(tr(context, 'Crop', 'فصل')),
+                trailing: DropdownButton<String>(
+                  value: _crop,
+                  items: [
+                    for (final crop in cropLabels.entries)
+                      DropdownMenuItem(
+                        value: crop.key,
+                        child: Text(crop.value),
+                      ),
+                  ],
+                  onChanged: (crop) {
+                    setState(() => _crop = crop ?? '');
+                  },
+                ),
+              ),
+              if (matches.isEmpty)
+                ListTile(
+                  title: Text(
+                    tr(
+                      context,
+                      'No matching experts.',
+                      'کوئی مماثل ماہر نہیں ملا۔',
+                    ),
+                  ),
+                ),
+              for (final expert in matches)
                 ListTile(
                   title: Text(
                     tr(
