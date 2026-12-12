@@ -1,3 +1,5 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
@@ -7,6 +9,8 @@ import 'core/config.dart';
 import 'core/language.dart';
 import 'core/routes.dart';
 import 'features/auth/auth_module.dart';
+import 'features/auth/auth_config.dart';
+import 'features/auth/profile_screen.dart';
 import 'features/disease/disease_module.dart';
 import 'features/experts/experts_module.dart';
 import 'features/expense/expense_module.dart';
@@ -20,9 +24,14 @@ import 'features/settings/settings_module.dart';
 import 'features/store/store_module.dart';
 import 'features/voice/voice_module.dart';
 import 'features/weather/weather_module.dart';
+import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Firebase must be ready before the login feature uses it.
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   await Hive.initFlutter();
   await initAuth();
   await initHome();
@@ -38,14 +47,25 @@ Future<void> main() async {
   await initStore();
   await initSettings();
   await initVoice();
+  final profile = Hive.box<String>('profile');
+  final signedIn = FirebaseAuth.instance.currentUser != null;
+  final needsProfile = useRealAuth && signedIn &&
+      (profile.get('name') == null || profile.get('city') == null);
+  final needsLogin = useRealAuth && (!signedIn || needsProfile);
   runApp(ChangeNotifierProvider(
     create: (_) => LanguageState(),
-    child: const KisanSaathiApp(),
+    child: KisanSaathiApp(
+      startRoute: needsLogin ? Routes.login : Routes.home,
+      needsProfile: needsProfile,
+    ),
   ));
 }
 
 class KisanSaathiApp extends StatelessWidget {
-  const KisanSaathiApp({super.key});
+  final String startRoute;
+  final bool needsProfile;
+  const KisanSaathiApp({super.key, this.startRoute = Routes.home,
+      this.needsProfile = false});
 
   @override
   Widget build(BuildContext context) {
@@ -59,12 +79,13 @@ class KisanSaathiApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      initialRoute: Routes.home,
+      initialRoute: startRoute,
       routes: {
         ...authRoutes, ...homeRoutes, ...fieldsRoutes, ...scheduleRoutes,
         ...diseaseRoutes, ...weatherRoutes, ...mandiRoutes, ...expenseRoutes,
         ...expertsRoutes, ...mapRoutes, ...storeRoutes, ...settingsRoutes,
         ...voiceRoutes,
+        if (needsProfile) Routes.login: (_) => const ProfileScreen(),
       },
     );
   }
