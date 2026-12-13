@@ -5,6 +5,7 @@ import '../../core/contracts.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
 import '../../core/services.dart';
+import '../offline/offline_module.dart';
 
 Future<void> initHome() async {
   await Hive.openBox<Map>('tasks');
@@ -60,6 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: ListView(
         padding: const EdgeInsets.all(12),
         children: [
+          const OfflineBanner(),
           FutureBuilder<WeatherSummary?>(
             future: _weather,
             builder: (context, snapshot) {

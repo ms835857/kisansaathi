@@ -20,6 +20,7 @@ import 'features/mandi/mandi_module.dart';
 import 'features/map/map_module.dart';
 import 'features/offline/offline_module.dart';
 import 'features/schedule/schedule_module.dart';
+import 'features/settings/settings_config.dart';
 import 'features/settings/settings_module.dart';
 import 'features/store/store_module.dart';
 import 'features/voice/voice_module.dart';
@@ -53,7 +54,7 @@ Future<void> main() async {
       (profile.get('name') == null || profile.get('city') == null);
   final needsLogin = useRealAuth && (!signedIn || needsProfile);
   runApp(ChangeNotifierProvider(
-    create: (_) => LanguageState(),
+    create: (_) => createSavedLanguageState(),
     child: KisanSaathiApp(
       startRoute: needsLogin ? Routes.login : Routes.home,
       needsProfile: needsProfile,
@@ -72,6 +73,8 @@ class KisanSaathiApp extends StatelessWidget {
     final isUrdu = context.watch<LanguageState>().isUrdu;
     return MaterialApp(
       title: appTitle,
+      // Shared screens and dialogs use the same bundled font in Urdu.
+      theme: ThemeData(fontFamily: isUrdu ? settingsUrduFontFamily : null),
       locale: Locale(isUrdu ? 'ur' : 'en'),
       supportedLocales: const [Locale('en'), Locale('ur')],
       localizationsDelegates: const [

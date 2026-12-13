@@ -1,15 +1,31 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:kisansaathi/core/language.dart';
 import 'package:kisansaathi/core/routes.dart';
+import 'package:kisansaathi/features/weather/weather_screen.dart';
 import 'package:kisansaathi/main.dart';
 
 void main() {
   late Directory testData;
+
+  setUp(() {
+    // Home and Weather use the Android connectivity plugin.
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('dev.fluttercommunity.plus/connectivity'),
+      (_) async => ['none'],
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('dev.fluttercommunity.plus/connectivity_status'),
+      (_) async => null,
+    );
+  });
 
   setUpAll(() async {
     // Widget tests skip main(), so open the same box used by Fields.
@@ -17,6 +33,7 @@ void main() {
     Hive.init(testData.path);
     await Hive.openBox<Map>('fields');
     await Hive.openBox<Map>('tasks');
+    await Hive.openBox('expenses');
     await Hive.openBox<String>('watering_timer');
   });
 
@@ -25,19 +42,23 @@ void main() {
     await testData.delete(recursive: true);
   });
 
-  testWidgets('home opens weather placeholder', (tester) async {
+  testWidgets('home shows the offline banner and opens Weather', (tester) async {
     await tester.pumpWidget(
       ChangeNotifierProvider(
         create: (_) => LanguageState(),
         child: const KisanSaathiApp(),
       ),
     );
-    await tester.ensureVisible(find.text('Weather'));
+    await tester.pump();
+    expect(find.text('Offline mode'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Weather'), 200);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Weather'));
-    await tester.pumpAndSettle();
-    expect(find.text('Sample screen. Feature coming soon.'), findsOneWidget);
-    expect(find.byType(Scaffold), findsOneWidget);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(WeatherScreen), findsOneWidget);
+    expect(find.text('Demo mode'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('all feature routes open', (tester) async {
@@ -53,10 +74,21 @@ void main() {
       Routes.experts, Routes.map, Routes.store, Routes.settings, Routes.voice,
     ]) {
       navigator.pushNamed(route);
-      await tester.pumpAndSettle();
-      expect(find.byType(Scaffold), findsOneWidget);
+      // Route transitions finish even if a screen is still loading data.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(navigator.canPop(), isTrue, reason: route);
+      final currentScaffolds = tester
+          .elementList(find.byType(Scaffold))
+          .where((element) {
+        final page = ModalRoute.of(element);
+        return page?.settings.name == route && page?.isCurrent == true;
+      });
+      expect(currentScaffolds, hasLength(1), reason: route);
+      expect(tester.takeException(), isNull, reason: route);
       navigator.pop();
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
     }
   });
 

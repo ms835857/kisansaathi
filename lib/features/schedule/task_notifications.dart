@@ -2,9 +2,10 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../core/contracts.dart';
 import 'watering_config.dart';
 
-class TaskNotifications {
+class TaskNotifications implements NotificationService {
   final _plugin = FlutterLocalNotificationsPlugin();
   late final tz.Location _karachi;
   bool _allowed = false;
@@ -30,6 +31,24 @@ class TaskNotifications {
         AndroidFlutterLocalNotificationsPlugin>();
     _allowed = await android?.requestNotificationsPermission() ?? true;
     return _allowed;
+  }
+
+  @override
+  Future<void> showNow(int id, String title, String body) async {
+    if (!_allowed) return;
+    // Weather alerts are immediate and use their own Android channel.
+    await _plugin.show(
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'weather_alerts', 'Weather alerts / موسمی تنبیہات',
+          importance: Importance.high,
+          priority: Priority.high,
+        ),
+      ),
+    );
   }
 
   Future<void> scheduleTask(int id, Map task) async {
