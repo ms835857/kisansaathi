@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
 import '../settings/settings_urdu_theme.dart';
@@ -81,9 +82,22 @@ class VoicePanel extends StatelessWidget {
         appBar: AppBar(
           title: Text(tr(context, 'Voice commands', 'آواز کے احکامات')),
         ),
-        body: ListView(
-          padding: const EdgeInsets.all(16),
+        body: FarmList(
           children: [
+            FarmHeading(
+              tr(context, 'Speak to KisanSaathi', 'کسان ساتھی سے بات کریں'),
+            ),
+            Card(
+              color: leaf,
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Icon(
+                  listening ? Icons.graphic_eq : Icons.mic,
+                  color: forest,
+                  size: 42,
+                ),
+              ),
+            ),
             FilledButton.icon(
               onPressed: busy
                   ? null
@@ -97,8 +111,13 @@ class VoicePanel extends StatelessWidget {
                     : tr(context, 'Use microphone', 'مائیک استعمال کریں'),
               ),
             ),
-            const SizedBox(height: 12),
-            Text(message),
+            FarmNotice(
+              message,
+              warning:
+                  phase == VoicePhase.noMatch ||
+                  phase == VoicePhase.unavailable ||
+                  phase == VoicePhase.localeMissing,
+            ),
             if (words.isNotEmpty)
               ListTile(
                 title: Text(

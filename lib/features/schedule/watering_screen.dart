@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import 'task_notifications.dart';
 import 'watering_config.dart';
@@ -24,14 +25,16 @@ class _WateringScreenState extends State<WateringScreen> {
   bool _busy = false;
 
   int _remaining(DateTime end) {
-    final seconds = (end.difference(DateTime.now()).inMilliseconds + 999) ~/ 1000;
+    final seconds =
+        (end.difference(DateTime.now()).inMilliseconds + 999) ~/ 1000;
     return seconds > 0 ? seconds : 0;
   }
 
   @override
   void initState() {
     super.initState();
-    _minutes = int.tryParse(_box.get('minutes') ?? '') ?? wateringDefaultMinutes;
+    _minutes =
+        int.tryParse(_box.get('minutes') ?? '') ?? wateringDefaultMinutes;
     final saved = DateTime.tryParse(_box.get('end') ?? '');
     if (saved == null) return;
     _secondsLeft = _remaining(saved);
@@ -45,9 +48,7 @@ class _WateringScreenState extends State<WateringScreen> {
 
   void _message(String text) {
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(text)),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
     }
   }
 
@@ -123,45 +124,89 @@ class _WateringScreenState extends State<WateringScreen> {
   @override
   Widget build(BuildContext context) {
     final running = _endsAt != null;
-    final countdown = '${(_secondsLeft ~/ 60).toString().padLeft(2, '0')}'
+    final countdown =
+        '${(_secondsLeft ~/ 60).toString().padLeft(2, '0')}'
         ':${(_secondsLeft % 60).toString().padLeft(2, '0')}';
-    final startError = tr(context, 'Could not start the timer. Try again.',
-        'ٹائمر شروع نہیں ہو سکا۔ دوبارہ کوشش کریں۔');
-    final notificationWarning = tr(context, 'Timer is running, but its '
-        'notification could not be scheduled. Check notification permission.',
-        'ٹائمر چل رہا ہے، مگر اطلاع مقرر نہیں ہو سکی۔ اطلاعات کی اجازت دیکھیں۔');
-    final stopError = tr(context, 'Could not cancel the reminder. Try again.',
-        'یاد دہانی منسوخ نہیں ہوئی۔ دوبارہ کوشش کریں۔');
+    final startError = tr(
+      context,
+      'Could not start the timer. Try again.',
+      'ٹائمر شروع نہیں ہو سکا۔ دوبارہ کوشش کریں۔',
+    );
+    final notificationWarning = tr(
+      context,
+      'Timer is running, but its '
+          'notification could not be scheduled. Check notification permission.',
+      'ٹائمر چل رہا ہے، مگر اطلاع مقرر نہیں ہو سکی۔ اطلاعات کی اجازت دیکھیں۔',
+    );
+    final stopError = tr(
+      context,
+      'Could not cancel the reminder. Try again.',
+      'یاد دہانی منسوخ نہیں ہوئی۔ دوبارہ کوشش کریں۔',
+    );
     return Scaffold(
-      appBar: AppBar(title: Text(tr(context, 'Watering timer', 'آبپاشی کا ٹائمر'))),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        Text(tr(context, 'Motor is simulated; this timer does not control '
-            'equipment.', 'موٹر فرضی ہے؛ یہ ٹائمر کسی آلے کو کنٹرول نہیں کرتا۔')),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<int>(
-          initialValue: _minutes,
-          decoration: InputDecoration(labelText: tr(context, 'Minutes', 'منٹ')),
-          items: wateringMinuteOptions.map((minutes) => DropdownMenuItem(
-            value: minutes, child: Text('$minutes'),
-          )).toList(),
-          onChanged: running || _busy ? null : (value) {
-            if (value != null) setState(() => _minutes = value);
-          },
-        ),
-        const SizedBox(height: 16),
-        Text(countdown, style: Theme.of(context).textTheme.displayMedium),
-        Text(running ? tr(context, 'Running', 'چل رہا ہے')
-            : _finished ? tr(context, 'Finished', 'مکمل ہوا')
-            : tr(context, 'Ready', 'تیار')),
-        const SizedBox(height: 16),
-        ElevatedButton(
-          onPressed: _busy ? null : running
-              ? () => _stop(stopError)
-              : () => _start(startError, notificationWarning),
-          child: Text(running ? tr(context, 'Stop', 'روکیں')
-              : tr(context, 'Start', 'شروع کریں')),
-        ),
-      ]),
+      appBar: AppBar(
+        title: Text(tr(context, 'Watering timer', 'آبپاشی کا ٹائمر')),
+      ),
+      body: FarmList(
+        children: [
+          FarmNotice(
+            tr(context, 'Simulated motor', 'موٹر کا نمونہ'),
+            detail: tr(
+              context,
+              'The timer can remind you when time is up.',
+              'وقت پورا ہونے پر ٹائمر یاد دلا سکتا ہے۔',
+            ),
+            warning: true,
+          ),
+          Card(
+            color: leaf,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 28),
+              child: Column(
+                children: [
+                  Text(
+                    running || _finished ? countdown : '$_minutes:00',
+                    style: Theme.of(context).textTheme.displayMedium,
+                  ),
+                  Text(
+                    running
+                        ? tr(context, 'Running', 'چل رہا ہے')
+                        : _finished
+                        ? tr(context, 'Finished', 'مکمل ہوا')
+                        : tr(context, 'Minutes selected', 'منتخب منٹ'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (!running)
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final minutes in wateringMinuteOptions)
+                  ChoiceChip(
+                    label: Text(tr(context, '$minutes min', '$minutes منٹ')),
+                    selected: minutes == _minutes,
+                    onSelected: _busy
+                        ? null
+                        : (_) => setState(() => _minutes = minutes),
+                  ),
+              ],
+            ),
+          ElevatedButton(
+            onPressed: _busy
+                ? null
+                : running
+                ? () => _stop(stopError)
+                : () => _start(startError, notificationWarning),
+            child: Text(
+              running
+                  ? tr(context, 'Stop', 'روکیں')
+                  : tr(context, 'Start timer', 'ٹائمر شروع کریں'),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

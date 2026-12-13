@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
 import 'settings_config.dart';
@@ -64,15 +65,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
         canPop: !_saving,
         child: Scaffold(
           appBar: AppBar(title: Text(tr(context, 'Settings', 'ترتیبات'))),
-          body: ListView(
+          body: FarmList(
             children: [
-              SwitchListTile(
-                title: Text(tr(context, 'Urdu', 'اردو')),
-                value: language.isUrdu,
-                onChanged: _saving
-                    ? null
-                    : (value) => _saveLanguage(value, failure),
+              FarmHeading(
+                tr(context, 'App language', 'ایپ کی زبان'),
+                detail: tr(
+                  context,
+                  'Choose the language you want to use.',
+                  'اپنی پسند کی زبان منتخب کریں۔',
+                ),
               ),
+              for (final option in [false, true])
+                Card(
+                  child: ListTile(
+                    leading: Icon(
+                      language.isUrdu == option
+                          ? Icons.check_circle
+                          : Icons.language,
+                    ),
+                    title: Text(
+                      option
+                          ? tr(context, 'Urdu', 'اردو')
+                          : tr(context, 'English', 'انگریزی'),
+                    ),
+                    trailing: language.isUrdu == option
+                        ? Text(tr(context, 'Selected', 'منتخب'))
+                        : null,
+                    enabled: !_saving,
+                    onTap: language.isUrdu == option
+                        ? null
+                        : () => _saveLanguage(option, failure),
+                  ),
+                ),
             ],
           ),
         ),

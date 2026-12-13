@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../settings/settings_urdu_theme.dart';
 import 'store_config.dart';
@@ -89,10 +90,18 @@ class _StoreCheckoutScreenState extends State<StoreCheckoutScreen> {
           canPop: !_saving,
           child: Form(
             key: _form,
-            child: ListView(
-              padding: const EdgeInsets.all(16),
+            child: FarmList(
+              eager: true,
               children: [
-                ListTile(title: Text(tr(context, 'Demo order', 'نمونہ آرڈر'))),
+                FarmNotice(
+                  tr(context, 'Demo order', 'نمونہ آرڈر'),
+                  detail: tr(
+                    context,
+                    'No real delivery will be arranged.',
+                    'حقیقی ترسیل نہیں ہوگی۔',
+                  ),
+                  warning: true,
+                ),
                 TextFormField(
                   controller: _name,
                   enabled: !_saving,

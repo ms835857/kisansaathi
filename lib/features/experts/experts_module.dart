@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
 import '../settings/settings_urdu_theme.dart';
@@ -85,72 +86,66 @@ class _ExpertsScreenState extends State<ExpertsScreen> {
               'potato': tr(context, 'Potato', 'آلو'),
               'corn': tr(context, 'Corn', 'مکئی'),
             };
-            return ListView(
+            return FarmList(
               children: [
-                ListTile(
-                  title: Text(tr(context, 'Sample contacts', 'نمونہ رابطے')),
+                FarmNotice(
+                  tr(context, 'Sample contacts', 'نمونہ رابطے'),
+                  warning: true,
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: TextField(
-                    decoration: InputDecoration(
-                      labelText: tr(
-                        context,
-                        'Search experts',
-                        'ماہرین تلاش کریں',
-                      ),
-                      prefixIcon: const Icon(Icons.search),
+                TextField(
+                  decoration: InputDecoration(
+                    labelText: tr(
+                      context,
+                      'Search experts',
+                      'ماہرین تلاش کریں',
                     ),
-                    onChanged: (text) {
-                      setState(() => _query = text.trim().toLowerCase());
-                    },
+                    prefixIcon: const Icon(Icons.search),
                   ),
+                  onChanged: (text) =>
+                      setState(() => _query = text.trim().toLowerCase()),
                 ),
-                ListTile(
-                  title: Text(tr(context, 'Crop', 'فصل')),
-                  trailing: DropdownButton<String>(
-                    value: _crop,
-                    items: [
-                      for (final crop in cropLabels.entries)
-                        DropdownMenuItem(
-                          value: crop.key,
-                          child: Text(crop.value),
-                        ),
-                    ],
-                    onChanged: (crop) {
-                      setState(() => _crop = crop ?? '');
-                    },
-                  ),
+                Wrap(
+                  spacing: 7,
+                  runSpacing: 5,
+                  children: [
+                    for (final crop in cropLabels.entries)
+                      ChoiceChip(
+                        label: Text(crop.value),
+                        selected: _crop == crop.key,
+                        onSelected: (_) => setState(() => _crop = crop.key),
+                      ),
+                  ],
                 ),
                 if (matches.isEmpty)
-                  ListTile(
-                    title: Text(
-                      tr(
-                        context,
-                        'No matching experts.',
-                        'کوئی مماثل ماہر نہیں ملا۔',
-                      ),
+                  FarmHeading(
+                    tr(
+                      context,
+                      'No matching experts.',
+                      'کوئی مماثل ماہر نہیں ملا۔',
                     ),
                   ),
                 for (final expert in matches)
-                  ListTile(
-                    onTap: () => Navigator.of(context).push<void>(
-                      MaterialPageRoute<void>(
-                        builder: (_) => ExpertDetailScreen(expert: expert),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.person),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ExpertDetailScreen(expert: expert),
+                        ),
+                      ),
+                      title: Text(
+                        tr(
+                          context,
+                          expert['nameEn'] as String,
+                          expert['nameUr'] as String,
+                        ),
+                      ),
+                      subtitle: Text(
+                        "${tr(context, expert['specialityEn'] as String, expert['specialityUr'] as String)} · "
+                        "${tr(context, expert['cityEn'] as String, expert['cityUr'] as String)}",
                       ),
                     ),
-                    title: Text(
-                      tr(
-                        context,
-                        expert['nameEn'] as String,
-                        expert['nameUr'] as String,
-                      ),
-                    ),
-                    subtitle: Text(
-                      '${tr(context, expert['specialityEn'] as String, expert['specialityUr'] as String)}\n'
-                      '${tr(context, expert['cityEn'] as String, expert['cityUr'] as String)}',
-                    ),
-                    isThreeLine: true,
                   ),
               ],
             );

@@ -1,163 +1,198 @@
 import 'package:flutter/material.dart';
 
+import '../../core/contracts.dart';
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
-import 'field_store.dart';
 import '../schedule/task_store.dart';
+import 'field_form_screen.dart';
+import 'field_store.dart';
+
+String cropLabel(BuildContext context, String id) => switch (id) {
+  'wheat' => tr(context, 'Wheat', 'گندم'),
+  'tomato' => tr(context, 'Tomato', 'ٹماٹر'),
+  'potato' => tr(context, 'Potato', 'آلو'),
+  'corn' => tr(context, 'Maize', 'مکئی'),
+  _ => id,
+};
 
 class FieldsScreen extends StatefulWidget {
   const FieldsScreen({super.key});
-
   @override
   State<FieldsScreen> createState() => _FieldsScreenState();
 }
 
 class _FieldsScreenState extends State<FieldsScreen> {
-  final _name = TextEditingController();
-  final _area = TextEditingController();
-  final _soil = TextEditingController();
-  String _crop = 'wheat';
-  DateTime? _sowingDate;
-  bool _saving = false;
-  bool _invalid = false;
-  bool _taskError = false;
-
-  @override
-  void dispose() {
-    _name.dispose();
-    _area.dispose();
-    _soil.dispose();
-    super.dispose();
-  }
-
-  Future<void> _chooseDate() async {
-    final now = DateTime.now();
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _sowingDate ?? now,
-      firstDate: DateTime(now.year - 5),
-      lastDate: DateTime(now.year + 2),
+  Future<void> _open(Widget screen) async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(builder: (_) => screen),
     );
-    if (picked != null && mounted) setState(() => _sowingDate = picked);
-  }
-
-  Future<void> _save() async {
-    final area = double.tryParse(_area.text.trim());
-    if (_name.text.trim().isEmpty || _soil.text.trim().isEmpty ||
-        area == null || area <= 0 || _sowingDate == null) {
-      setState(() => _invalid = true);
-      return;
-    }
-    setState(() {
-      _saving = true;
-      _invalid = false;
-    });
-    final id = await fieldStore.add(
-      name: _name.text.trim(), area: area, soilType: _soil.text.trim(),
-      crop: _crop, sowingDate: _sowingDate!,
-    );
-    try {
-      await taskStore.ensureForField(
-          id, _name.text.trim(), _crop, _sowingDate!);
-      _taskError = false;
-    } catch (_) {
-      // The field stays saved; startup can retry task generation.
-      _taskError = true;
-    }
-    if (!mounted) return;
-    _name.clear();
-    _area.clear();
-    _soil.clear();
-    setState(() {
-      _sowingDate = null;
-      _saving = false;
-    });
-  }
-
-  Future<void> _deleteField(String id) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(tr(dialogContext, 'Delete field?', 'کھیت حذف کریں؟')),
-        content: Text(tr(dialogContext,
-            'Its tasks and reminders will also be removed.',
-            'اس کے کام اور یاد دہانیاں بھی حذف ہو جائیں گی۔')),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false),
-              child: Text(tr(dialogContext, 'Cancel', 'منسوخ کریں'))),
-          TextButton(onPressed: () => Navigator.pop(dialogContext, true),
-              child: Text(tr(dialogContext, 'Delete', 'حذف کریں'))),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
-    await taskStore.removeField(id);
-    await fieldStore.delete(id);
     if (mounted) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     final fields = fieldStore.all();
-    final cropNames = {
-      'wheat': tr(context, 'Wheat', 'گندم'),
-      'tomato': tr(context, 'Tomato', 'ٹماٹر'),
-      'potato': tr(context, 'Potato', 'آلو'),
-      'corn': tr(context, 'Corn', 'مکئی'),
-    };
     return Scaffold(
       appBar: AppBar(title: Text(tr(context, 'My fields', 'میرے کھیت'))),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      bottomNavigationBar: const FarmNavigation(1),
+      body: FarmList(
         children: [
-          TextField(controller: _name, decoration: InputDecoration(
-            labelText: tr(context, 'Field name', 'کھیت کا نام'))),
-          TextField(controller: _area, keyboardType: TextInputType.number,
-            decoration: InputDecoration(labelText: tr(context,
-              'Area (acres)', 'رقبہ (ایکڑ)'))),
-          TextField(controller: _soil, decoration: InputDecoration(
-            labelText: tr(context, 'Soil type', 'مٹی کی قسم'))),
-          DropdownButtonFormField<String>(
-            initialValue: _crop,
-            decoration: InputDecoration(labelText: tr(context, 'Crop', 'فصل')),
-            items: [for (final entry in cropNames.entries)
-              DropdownMenuItem(value: entry.key, child: Text(entry.value))],
-            onChanged: (value) => setState(() => _crop = value ?? _crop),
+          FarmHeading(
+            tr(context, 'My fields', 'میرے کھیت'),
+            detail: tr(
+              context,
+              'Manage crops and sowing dates.',
+              'فصلوں اور بوائی کی تاریخوں کا ریکارڈ رکھیں۔',
+            ),
           ),
-          const SizedBox(height: 12),
-          OutlinedButton(
-            onPressed: _chooseDate,
-            child: Text(_sowingDate == null
-                ? tr(context, 'Choose sowing date', 'بوائی کی تاریخ منتخب کریں')
-                : '${_sowingDate!.year}-${_sowingDate!.month}-${_sowingDate!.day}'),
-          ),
-          if (_invalid) Text(tr(context,
-            'Fill every field and enter an area greater than zero.',
-            'تمام خانے بھریں اور صفر سے زیادہ رقبہ درج کریں۔')),
-          if (_taskError) Text(tr(context,
-            'Field saved, but tasks could not be created. Restart to retry.',
-            'کھیت محفوظ ہوا، مگر کام نہ بن سکے۔ دوبارہ کھول کر کوشش کریں۔')),
-          ElevatedButton(
-            onPressed: _saving ? null : _save,
-            child: Text(tr(context, 'Save field', 'کھیت محفوظ کریں')),
-          ),
-          const Divider(),
-          Text(tr(context, 'Saved fields', 'محفوظ شدہ کھیت')),
-          if (fields.isEmpty) Text(tr(context, 'No fields yet', 'ابھی کوئی کھیت نہیں')),
-          for (final field in fields)
-            ListTile(
-              title: Text(field.fieldName),
-              subtitle: Text('${cropNames[field.cropId]} • '
-                  '${fieldStore.details(field.id)?['area']} '
-                  '${tr(context, 'acres', 'ایکڑ')}'),
-              onTap: () => Navigator.pushNamed(context, Routes.cropGuide,
-                  arguments: field.cropId),
-              trailing: IconButton(
-                tooltip: tr(context, 'Delete field', 'کھیت حذف کریں'),
-                icon: const Icon(Icons.delete_outline),
-                onPressed: () => _deleteField(field.id),
+          if (fields.isEmpty)
+            FarmNotice(
+              tr(context, 'No fields yet', 'ابھی کوئی کھیت درج نہیں'),
+              detail: tr(
+                context,
+                'Add a field and a sowing date to see its crop tasks.',
+                'فصل کے کام دیکھنے کے لیے کھیت اور بوائی کی تاریخ درج کریں۔',
               ),
             ),
+          for (final field in fields)
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.local_florist),
+                title: Text(field.fieldName),
+                subtitle: Text(cropLabel(context, field.cropId)),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _open(FieldDetailScreen(field: field)),
+              ),
+            ),
+          FilledButton.icon(
+            onPressed: () => _open(const FieldFormScreen()),
+            icon: const Icon(Icons.add),
+            label: Text(tr(context, 'Add field', 'کھیت شامل کریں')),
+          ),
+          OutlinedButton(
+            onPressed: () => Navigator.pushNamed(context, Routes.cropGuide),
+            child: Text(tr(context, 'Crop guide', 'فصلوں کی رہنمائی')),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class FieldDetailScreen extends StatelessWidget {
+  const FieldDetailScreen({super.key, required this.field});
+  final FieldCrop field;
+
+  Future<void> _delete(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(tr(context, 'Delete field?', 'کھیت حذف کریں؟')),
+        content: Text(
+          tr(
+            context,
+            'Its tasks and reminders will also be removed.',
+            'اس کے کام اور یاد دہانیاں بھی حذف ہو جائیں گی۔',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(tr(context, 'Keep field', 'کھیت برقرار رکھیں')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(tr(context, 'Delete', 'حذف کریں')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    try {
+      await taskStore.removeField(field.id);
+      await fieldStore.delete(field.id);
+      if (context.mounted) Navigator.pop(context);
+    } on Exception {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Builder(
+            builder: (context) => Text(
+              tr(
+                context,
+                'Could not delete the field.',
+                'کھیت حذف نہیں ہو سکا۔',
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final data = fieldStore.details(field.id);
+    final date = MaterialLocalizations.of(context)
+        .formatFullDate(field.sowingDate);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(tr(context, 'Field details', 'کھیت کی تفصیل')),
+      ),
+      body: FarmList(
+        children: [
+          FarmHeading(
+            field.fieldName,
+            detail: cropLabel(context, field.cropId),
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: FarmNotice(
+                  tr(context, 'Area', 'رقبہ'),
+                  detail: tr(
+                    context,
+                    "${data?['area'] ?? '–'} acres",
+                    "${data?['area'] ?? '–'} ایکڑ",
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FarmNotice(
+                  tr(context, 'Soil', 'مٹی'),
+                  detail: data?['soilType']?.toString(),
+                  warning: true,
+                ),
+              ),
+            ],
+          ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.event),
+              title: Text(tr(context, 'Sowing date', 'بوائی کی تاریخ')),
+              subtitle: Text(date),
+            ),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pushNamed(context, Routes.schedule),
+            child: Text(tr(context, 'View schedule', 'شیڈول دیکھیں')),
+          ),
+          OutlinedButton(
+            onPressed: () => Navigator.pushNamed(
+              context,
+              Routes.cropGuide,
+              arguments: field.cropId,
+            ),
+            child: Text(tr(context, 'Crop guide', 'فصل کی رہنمائی')),
+          ),
+          OutlinedButton.icon(
+            onPressed: () => _delete(context),
+            icon: const Icon(Icons.delete_outline),
+            label: Text(tr(context, 'Delete field', 'کھیت حذف کریں')),
+          ),
         ],
       ),
     );

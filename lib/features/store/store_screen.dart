@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../settings/settings_urdu_theme.dart';
 import 'store_cart_screen.dart';
@@ -54,6 +55,7 @@ class _StoreScreenState extends State<StoreScreen> {
           ),
         ],
       ),
+      bottomNavigationBar: const FarmNavigation(3),
       body: FutureBuilder(
         future: _products,
         builder: (context, snapshot) {
@@ -77,73 +79,76 @@ class _StoreScreenState extends State<StoreScreen> {
             return (_category.isEmpty || product.category == _category) &&
                 product.matches(query);
           });
-          return ListView(
+          return FarmList(
             children: [
-              ListTile(
-                title: Text(
-                  tr(
+              FarmNotice(
+                tr(context, 'Demo store', 'آزمائشی دکان'),
+                detail: tr(
+                  context,
+                  'Prices and orders are simulated.',
+                  'قیمتیں اور آرڈر نمونے کے لیے ہیں۔',
+                ),
+                warning: true,
+              ),
+              TextField(
+                controller: _search,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search),
+                  labelText: tr(
                     context,
-                    'Demo products and prices',
-                    'نمونہ مصنوعات اور قیمتیں',
+                    'Search products',
+                    'مصنوعات تلاش کریں',
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: TextField(
-                  controller: _search,
-                  onChanged: (_) => setState(() {}),
-                  decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search),
-                    labelText: tr(
-                      context,
-                      'Search products',
-                      'مصنوعات تلاش کریں',
+              Wrap(
+                spacing: 7,
+                runSpacing: 5,
+                children: [
+                  for (final category in ['', ...storeCategories])
+                    ChoiceChip(
+                      label: Text(storeCategory(context, category)),
+                      selected: _category == category,
+                      onSelected: (_) => setState(() => _category = category),
                     ),
-                  ),
-                ),
-              ),
-              ListTile(
-                title: Text(tr(context, 'Category', 'قسم')),
-                trailing: DropdownButton<String>(
-                  value: _category,
-                  items: [
-                    for (final category in ['', ...storeCategories])
-                      DropdownMenuItem(
-                        value: category,
-                        child: Text(storeCategory(context, category)),
-                      ),
-                  ],
-                  onChanged: (category) =>
-                      setState(() => _category = category ?? ''),
-                ),
+                ],
               ),
               if (matches.isEmpty)
-                ListTile(
-                  title: Text(
-                    tr(
-                      context,
-                      'No matching products.',
-                      'کوئی مماثل مصنوعات نہیں ملیں۔',
-                    ),
+                FarmHeading(
+                  tr(
+                    context,
+                    'No matching products.',
+                    'کوئی مماثل مصنوعات نہیں ملیں۔',
                   ),
                 ),
               for (final product in matches)
-                ListTile(
-                  title: Text(storeProductName(context, product)),
-                  subtitle: Text(storeCategory(context, product.category)),
-                  trailing: Text(storePrice(context, product.price)),
-                  onTap: () => _open(
-                    StoreProductScreen(
-                      product: product,
-                      onAdd: () => _cart.update(
-                        product,
-                        (quantity) => quantity + 1,
-                        ifAbsent: () => 1,
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.storefront),
+                    title: Text(storeProductName(context, product)),
+                    subtitle: Text(storeCategory(context, product.category)),
+                    trailing: Text(storePrice(context, product.price)),
+                    onTap: () => _open(
+                      StoreProductScreen(
+                        product: product,
+                        onAdd: () => _cart.update(
+                          product,
+                          (quantity) => quantity + 1,
+                          ifAbsent: () => 1,
+                        ),
                       ),
                     ),
                   ),
                 ),
+              FilledButton(
+                onPressed: () => _open(StoreCartScreen(cart: _cart)),
+                child: Text(tr(context, 'View cart', 'ٹوکری دیکھیں')),
+              ),
+              OutlinedButton(
+                onPressed: () => _open(const StoreHistoryScreen()),
+                child: Text(tr(context, 'Order history', 'پچھلے آرڈر')),
+              ),
             ],
           );
         },

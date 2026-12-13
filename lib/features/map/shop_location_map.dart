@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import 'map_config.dart';
 import 'map_location_layer.dart';
@@ -46,9 +47,7 @@ class ShopLocationMap extends StatelessWidget {
               child: GestureDetector(
                 onTap: () => showMapPlaceDetails(context, place, point),
                 child: CircleAvatar(
-                  backgroundColor: isAdviceOffice
-                      ? Colors.indigo.shade900
-                      : Colors.green.shade900,
+                  backgroundColor: isAdviceOffice ? ochre : forest,
                   foregroundColor: Colors.white,
                   child: Icon(
                     isAdviceOffice ? Icons.agriculture : Icons.storefront,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
 
@@ -39,26 +40,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(tr(context, 'Your details', 'آپ کی معلومات'))),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextField(
-              controller: _name,
-              decoration: InputDecoration(labelText: tr(context, 'Name', 'نام')),
+      body: FarmList(
+        children: [
+          FarmHeading(
+            tr(context, 'Set up your profile', 'اپنا تعارف درج کریں'),
+            detail: tr(
+              context,
+              'Enter your name and city.',
+              'اپنا نام اور شہر درج کریں۔',
             ),
-            TextField(
-              controller: _city,
-              decoration: InputDecoration(labelText: tr(context, 'City', 'شہر')),
+          ),
+          TextField(
+            controller: _name,
+            decoration: InputDecoration(labelText: tr(context, 'Name', 'نام')),
+          ),
+          TextField(
+            controller: _city,
+            decoration: InputDecoration(labelText: tr(context, 'City', 'شہر')),
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: _saving ? null : _save,
+            child: Text(
+              tr(context, 'Save and continue', 'محفوظ کریں اور آگے بڑھیں'),
             ),
-            const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed: _saving ? null : _save,
-              child: Text(tr(context, 'Save and continue', 'محفوظ کریں اور آگے بڑھیں')),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

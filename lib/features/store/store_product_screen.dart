@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
 import '../settings/settings_urdu_theme.dart';
@@ -45,9 +46,16 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
     return SettingsUrduTheme(
       child: Scaffold(
         appBar: AppBar(title: Text(storeProductName(context, product))),
-        body: ListView(
-          padding: const EdgeInsets.all(16),
+        body: FarmList(
           children: [
+            const SampleNotice(),
+            const Card(
+              color: leaf,
+              child: Padding(
+                padding: EdgeInsets.all(30),
+                child: Icon(Icons.local_florist, color: forest, size: 58),
+              ),
+            ),
             ListTile(
               title: Text(storeCategory(context, product.category)),
               subtitle: Text(tr(context, 'Demo price', 'نمونہ قیمت')),

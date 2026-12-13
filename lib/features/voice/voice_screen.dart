@@ -12,8 +12,12 @@ import 'voice_panel.dart';
 final _speech = SpeechToText();
 _VoiceScreenState? _activeScreen;
 
+typedef VoiceCommand = ({String route, String? arguments});
+
 class VoiceScreen extends StatefulWidget {
-  const VoiceScreen({super.key});
+  const VoiceScreen({super.key, this.quickLaunch = false});
+
+  final bool quickLaunch;
 
   @override
   State<VoiceScreen> createState() => _VoiceScreenState();
@@ -23,6 +27,18 @@ class _VoiceScreenState extends State<VoiceScreen> {
   VoicePhase _state = VoicePhase.idle;
   String _words = '';
   Timer? _deadline;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.quickLaunch) return;
+    // Wait until the sheet is on screen before asking Android to listen.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_isCurrent) _listen(context.read<LanguageState>().isUrdu);
+    });
+  }
+
+  bool get _isCurrent => mounted && ModalRoute.isCurrentOf(context) == true;
 
   @override
   void dispose() {
@@ -48,7 +64,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
         },
         onError: (error) => _activeScreen?._speechError(error.errorMsg),
       );
-      if (!mounted) return;
+      if (!_isCurrent) return;
       if (!available) {
         _show(VoicePhase.unavailable);
         return;
@@ -56,7 +72,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
 
       final language = urdu ? 'ur' : 'en';
       final locales = await _speech.locales();
-      if (!mounted) return;
+      if (!_isCurrent) return;
       final supported = locales.where(
         (locale) =>
             locale.localeId.toLowerCase().split(RegExp('[-_]')).first ==
@@ -83,13 +99,13 @@ class _VoiceScreenState extends State<VoiceScreen> {
           cancelOnError: true,
         ),
         onResult: (result) {
-          if (!mounted || _state != VoicePhase.listening) return;
+          if (!_isCurrent || _state != VoicePhase.listening) return;
           setState(() => _words = result.recognizedWords);
           if (result.finalResult) _finish();
         },
       );
     } on Exception {
-      if (mounted) _show(VoicePhase.unavailable);
+      if (_isCurrent) _show(VoicePhase.unavailable);
     }
   }
 
@@ -99,7 +115,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
   }
 
   void _speechError(String error) {
-    if (!mounted || _state != VoicePhase.listening) return;
+    if (!_isCurrent || _state != VoicePhase.listening) return;
     _finish(
       errorState: error == 'error_no_match' || error == 'error_speech_timeout'
           ? VoicePhase.noMatch
@@ -108,7 +124,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
   }
 
   Future<void> _finish({VoicePhase? errorState}) async {
-    if (!mounted || _state != VoicePhase.listening) return;
+    if (!_isCurrent || _state != VoicePhase.listening) return;
     final route = errorState == null ? voiceRouteFor(_words) : null;
     _show(VoicePhase.finishing);
     try {
@@ -117,17 +133,21 @@ class _VoiceScreenState extends State<VoiceScreen> {
     } on Exception {
       // The platform may have already closed the session.
     }
-    if (!mounted) return;
+    if (!_isCurrent) return;
     _show(errorState ?? (route == null ? VoicePhase.noMatch : VoicePhase.idle));
     if (route != null) _open(route);
   }
 
   void _open(String route) {
-    Navigator.pushNamed(
-      context,
-      route,
-      arguments: route == Routes.cropGuide ? voiceWheatCrop : null,
-    );
+    final arguments = route == Routes.cropGuide ? voiceWheatCrop : null;
+    if (widget.quickLaunch) {
+      Navigator.pop<VoiceCommand>(context, (
+        route: route,
+        arguments: arguments,
+      ));
+      return;
+    }
+    Navigator.pushNamed(context, route, arguments: arguments);
   }
 
   @override

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../settings/settings_urdu_theme.dart';
 import 'store_checkout_screen.dart';
@@ -33,9 +34,9 @@ class _StoreCartScreenState extends State<StoreCartScreen> {
     return SettingsUrduTheme(
       child: Scaffold(
         appBar: AppBar(title: Text(tr(context, 'Cart', 'خریداری کی ٹوکری'))),
-        body: ListView(
-          padding: const EdgeInsets.all(16),
+        body: FarmList(
           children: [
+            const SampleNotice(),
             if (cart.isEmpty)
               ListTile(
                 title: Text(
@@ -72,9 +73,9 @@ class _StoreCartScreenState extends State<StoreCartScreen> {
                   ],
                 ),
               ),
-            ListTile(
-              title: Text(tr(context, 'Demo total', 'نمونہ کل رقم')),
-              trailing: Text(storePrice(context, storeCartTotal(cart))),
+            FarmNotice(
+              tr(context, 'Cart total', 'کل رقم'),
+              detail: storePrice(context, storeCartTotal(cart)),
             ),
             FilledButton(
               onPressed: cart.isEmpty ? null : _checkout,

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../settings/settings_urdu_theme.dart';
 import 'store_config.dart';
@@ -61,8 +62,17 @@ class _StoreHistoryScreenState extends State<StoreHistoryScreen> {
               ),
             );
           }
-          return ListView(
+          return FarmList(
             children: [
+              FarmNotice(
+                tr(context, 'Demo orders', 'نمونہ آرڈر'),
+                detail: tr(
+                  context,
+                  'Order statuses are simulated.',
+                  'آرڈر کی حالت نمونے کے لیے دکھائی گئی ہے۔',
+                ),
+                warning: true,
+              ),
               for (final key in orders.keys.toList().reversed)
                 _orderTile(context, key as int, orders.get(key)!),
             ],

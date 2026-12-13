@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../settings/settings_urdu_theme.dart';
 import 'experts_config.dart';
@@ -74,10 +75,19 @@ class ExpertDetailScreen extends StatelessWidget {
             tr(context, expert['nameEn'] as String, expert['nameUr'] as String),
           ),
         ),
-        body: ListView(
-          padding: const EdgeInsets.all(16),
+        body: FarmList(
           children: [
-            Text(tr(context, 'Sample contact', 'نمونہ رابطہ')),
+            FarmNotice(
+              tr(context, 'Sample contact', 'نمونہ رابطہ'),
+              warning: true,
+            ),
+            const Card(
+              color: leaf,
+              child: Padding(
+                padding: EdgeInsets.all(26),
+                child: Icon(Icons.person, color: forest, size: 55),
+              ),
+            ),
             ListTile(
               title: Text(tr(context, 'Specialty', 'مہارت')),
               subtitle: Text(
