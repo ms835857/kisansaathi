@@ -1,12 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:hive_ce/hive.dart';
 
 import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
+import '../../core/services.dart';
 import '../offline/offline_module.dart';
+import 'weather_cards.dart';
 import 'weather_config.dart';
+import 'weather_rules.dart';
+import 'weather_service.dart';
 
-Future<void> initWeather() async {}
+final _weather = OpenMeteoWeatherService();
+
+Future<void> initWeather() async {
+  await Hive.openBox(weatherBoxName);
+  Services.weather = _weather;
+}
 
 final Map<String, WidgetBuilder> weatherRoutes = {
   Routes.weather: (_) => const WeatherScreen(),
@@ -14,123 +24,88 @@ final Map<String, WidgetBuilder> weatherRoutes = {
 
 class WeatherScreen extends StatefulWidget {
   const WeatherScreen({super.key});
+
   @override
   State<WeatherScreen> createState() => _WeatherScreenState();
 }
 
 class _WeatherScreenState extends State<WeatherScreen> {
-  bool _showSample = true;
+  late Future<WeatherReading?> _reading = _weather.load();
+
+  void _refresh() => setState(() => _reading = _weather.load());
 
   @override
-  Widget build(BuildContext context) {
-    final today = DateUtils.dateOnly(DateTime.now());
-    final locale = MaterialLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(tr(context, 'Weather', 'موسم'))),
-      body: FarmList(
-        children: [
-          const OfflineBanner(),
-          if (_showSample) ...[
-            const SampleNotice(),
-            FarmNotice(
-              tr(context, 'Islamabad', 'اسلام آباد'),
-              detail: tr(
-                context,
-                'Sample forecast for the default location.',
-                'طے شدہ مقام کے لیے نمونہ پیش گوئی۔',
-              ),
-            ),
-            Card(
-              color: forest,
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            tr(
-                              context,
-                              'Current temperature',
-                              'موجودہ درجہ حرارت',
-                            ),
-                            style: const TextStyle(color: leaf),
-                          ),
-                          Text(
-                            '${sampleHighs.first}°C',
-                            style: const TextStyle(
-                              color: cream,
-                              fontSize: 36,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Text(
-                            tr(
-                              context,
-                              'Rain likely tomorrow · 70%',
-                              'کل بارش کا امکان · ۷۰٪',
-                            ),
-                            style: const TextStyle(color: lime),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Icon(Icons.cloud, size: 42, color: lime),
-                  ],
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: Text(tr(context, 'Weather', 'موسم')),
+      actions: [
+        IconButton(
+          tooltip: tr(context, 'Refresh', 'تازہ کریں'),
+          onPressed: _refresh,
+          icon: const Icon(Icons.refresh),
+        ),
+      ],
+    ),
+    body: FutureBuilder<WeatherReading?>(
+      future: _reading,
+      builder: (context, snapshot) {
+        final reading = snapshot.data;
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        return FarmList(
+          children: [
+            const OfflineBanner(),
+            if (reading == null) ...[
+              FarmNotice(
+                tr(context, 'Weather unavailable', 'موسم دستیاب نہیں'),
+                detail: tr(
+                  context,
+                  'Check your internet and try again.',
+                  'انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔',
                 ),
+                warning: true,
               ),
-            ),
-            FarmNotice(
-              tr(context, 'Rain tomorrow', 'کل بارش کا امکان'),
-              detail: tr(
-                context,
-                'Consider delaying irrigation today.',
-                'آج آبپاشی مؤخر کرنے پر غور کریں۔',
+              OutlinedButton(
+                onPressed: _refresh,
+                child: Text(tr(context, 'Try again', 'دوبارہ کوشش کریں')),
               ),
-            ),
-            FarmHeading(tr(context, '7-day forecast', '۷ روزہ پیش گوئی')),
-            Card(
-              child: Column(
-                children: [
-                  for (var i = 0; i < sampleHighs.length; i++)
-                    ListTile(
-                      leading: Icon(
-                        sampleRain[i] > 60
-                            ? Icons.cloud
-                            : Icons.wb_sunny_outlined,
-                      ),
-                      title: Text(
-                        locale.formatMediumDate(today.add(Duration(days: i))),
-                      ),
-                      subtitle: Text(
-                        '${tr(context, 'Rain', 'بارش')} · ${sampleRain[i]}%',
-                      ),
-                      trailing: Text('${sampleHighs[i]}° / ${sampleLows[i]}°'),
-                    ),
-                ],
-              ),
-            ),
-          ] else
-            FarmNotice(
-              tr(context, 'Weather unavailable', 'موسم دستیاب نہیں'),
-              detail: tr(
-                context,
-                'Turn on demo mode to view the sample forecast.',
-                'نمونہ پیش گوئی دیکھنے کے لیے آزمائشی موڈ چالو کریں۔',
-              ),
-              warning: true,
-            ),
-          Card(
-            child: SwitchListTile(
-              title: Text(tr(context, 'Demo mode', 'آزمائشی موڈ')),
-              value: _showSample,
-              onChanged: (value) => setState(() => _showSample = value),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+            ] else ...[
+              if (reading.savedAt case final savedAt?)
+                FarmNotice(
+                  tr(context, 'Saved forecast', 'محفوظ پیش گوئی'),
+                  detail: MaterialLocalizations.of(context)
+                      .formatMediumDate(savedAt.toLocal()),
+                  warning: true,
+                )
+              else
+                FarmNotice(
+                  reading.currentLocation
+                      ? tr(context, 'Current location', 'موجودہ مقام')
+                      : tr(
+                          context,
+                          defaultLocationNameEn,
+                          defaultLocationNameUr,
+                        ),
+                  detail: reading.currentLocation
+                      ? null
+                      : tr(
+                          context,
+                          'Showing Islamabad because your location is unavailable.',
+                          'مقام دستیاب نہ ہونے کی وجہ سے اسلام آباد کا موسم دکھایا جا رہا ہے۔',
+                        ),
+                ),
+              CurrentWeatherCard(forecast: reading.forecast),
+              if (reading.savedAt == null)
+                WeatherAdviceList(
+                  advices: evaluateWeatherRules(reading.forecast),
+                ),
+              ForecastDayList(days: reading.forecast.days),
+              Text(tr(context, 'Source: Open-Meteo', 'ماخذ: اوپن میٹیو')),
+            ],
+          ],
+        );
+      },
+    ),
+  );
 }

@@ -10,6 +10,6 @@ class LanguageState extends ChangeNotifier {
   }
 }
 
-// Use inside build so the widget updates when the language changes.
-String tr(BuildContext context, String en, String ur) =>
-    context.watch<LanguageState>().isUrdu ? ur : en;
+// Build listens for language changes. Tap handlers read the current language.
+String tr(BuildContext context, String en, String ur, {bool listen = true}) =>
+    Provider.of<LanguageState>(context, listen: listen).isUrdu ? ur : en;

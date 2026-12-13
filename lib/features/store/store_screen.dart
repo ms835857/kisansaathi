@@ -5,7 +5,7 @@ import '../../core/language.dart';
 import '../settings/settings_urdu_theme.dart';
 import 'store_cart_screen.dart';
 import 'store_config.dart';
-import 'store_history_screen.dart';
+import 'store_checkout_screen.dart';
 import 'store_product.dart';
 import 'store_product_screen.dart';
 
@@ -45,7 +45,8 @@ class _StoreScreenState extends State<StoreScreen> {
         actions: [
           IconButton(
             tooltip: tr(context, 'Order history', 'پچھلے آرڈر'),
-            onPressed: () => _open(const StoreHistoryScreen()),
+            onPressed: () =>
+                openRetailer(context, Uri.https(storeHost, storeOrdersPath)),
             icon: const Icon(Icons.receipt_long),
           ),
           IconButton(
@@ -70,25 +71,37 @@ class _StoreScreenState extends State<StoreScreen> {
               ),
             );
           }
-          final products = snapshot.data;
-          if (products == null) {
+          final catalog = snapshot.data;
+          if (catalog == null) {
             return const Center(child: CircularProgressIndicator());
           }
           final query = _search.text.trim().toLowerCase();
-          final matches = products.where((product) {
+          final matches = catalog.products.where((product) {
             return (_category.isEmpty || product.category == _category) &&
                 product.matches(query);
           });
           return FarmList(
             children: [
-              FarmNotice(
-                tr(context, 'Demo store', 'آزمائشی دکان'),
-                detail: tr(
-                  context,
-                  'Prices and orders are simulated.',
-                  'قیمتیں اور آرڈر نمونے کے لیے ہیں۔',
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.asset(
+                  'assets/store/category-photos.png',
+                  fit: BoxFit.cover,
                 ),
-                warning: true,
+              ),
+              FarmNotice(
+                tr(context, 'Seed Beej catalogue', 'سیڈ بیج کی مصنوعات'),
+                detail: catalog.live
+                    ? tr(
+                        context,
+                        'Confirm price and shipping with the retailer.',
+                        'قیمت اور ترسیل کی تصدیق فروخت کنندہ سے کریں۔',
+                      )
+                    : tr(
+                        context,
+                        'Saved catalogue. Check current prices and stock at Seed Beej.',
+                        'محفوظ فہرست۔ تازہ قیمت اور دستیابی سیڈ بیج سے معلوم کریں۔',
+                      ),
               ),
               TextField(
                 controller: _search,
@@ -125,7 +138,7 @@ class _StoreScreenState extends State<StoreScreen> {
               for (final product in matches)
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.storefront),
+                    leading: StoreProductPhoto(product: product, size: 48),
                     title: Text(storeProductName(context, product)),
                     subtitle: Text(storeCategory(context, product.category)),
                     trailing: Text(storePrice(context, product.price)),
@@ -144,10 +157,6 @@ class _StoreScreenState extends State<StoreScreen> {
               FilledButton(
                 onPressed: () => _open(StoreCartScreen(cart: _cart)),
                 child: Text(tr(context, 'View cart', 'ٹوکری دیکھیں')),
-              ),
-              OutlinedButton(
-                onPressed: () => _open(const StoreHistoryScreen()),
-                child: Text(tr(context, 'Order history', 'پچھلے آرڈر')),
               ),
             ],
           );

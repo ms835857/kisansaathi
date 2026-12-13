@@ -71,29 +71,28 @@ class _VoiceScreenState extends State<VoiceScreen> {
       }
 
       final language = urdu ? 'ur' : 'en';
-      final locales = await _speech.locales();
+      // Android's reported list can omit network recognition languages.
+      final locales = await _speech.locales().onError((_, _) => []);
       if (!_isCurrent) return;
       final supported = locales.where(
         (locale) =>
             locale.localeId.toLowerCase().split(RegExp('[-_]')).first ==
             language,
       );
-      if (supported.isEmpty) {
-        _show(VoicePhase.localeMissing);
-        return;
-      }
-      final locale = supported.firstWhere(
+      final preferred = supported.where(
         (locale) =>
             locale.localeId.toLowerCase().replaceAll('-', '_') ==
             '${language}_pk',
-        orElse: () => supported.first,
       );
+      final localeId =
+          (preferred.firstOrNull ?? supported.firstOrNull)?.localeId ??
+          (urdu ? voiceUrduLocale : 'en_US');
 
       _show(VoicePhase.listening);
       _deadline = Timer(voiceResultTimeout, _finish);
       await _speech.listen(
         listenOptions: SpeechListenOptions(
-          localeId: locale.localeId,
+          localeId: localeId,
           listenFor: voiceListenFor,
           pauseFor: voicePauseFor,
           cancelOnError: true,
@@ -117,9 +116,12 @@ class _VoiceScreenState extends State<VoiceScreen> {
   void _speechError(String error) {
     if (!_isCurrent || _state != VoicePhase.listening) return;
     _finish(
-      errorState: error == 'error_no_match' || error == 'error_speech_timeout'
-          ? VoicePhase.noMatch
-          : VoicePhase.unavailable,
+      errorState: switch (error) {
+        'error_language_not_supported' ||
+        'error_language_unavailable' => VoicePhase.localeMissing,
+        'error_no_match' || 'error_speech_timeout' => VoicePhase.noMatch,
+        _ => VoicePhase.unavailable,
+      },
     );
   }
 

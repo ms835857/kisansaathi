@@ -6,7 +6,8 @@ import 'package:image_picker/image_picker.dart';
 import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
-import '../../core/services.dart';
+import 'disease_model.dart';
+import 'disease_result.dart';
 
 Future<void> initDisease() async {}
 
@@ -23,7 +24,39 @@ class ScanScreen extends StatefulWidget {
 class _ScanScreenState extends State<ScanScreen> {
   final _picker = ImagePicker();
   XFile? _image;
+  final _model = DiseaseModel();
   bool _opening = false;
+  bool _analyzing = false;
+
+  Future<void> _analyze(XFile photo, String failure) async {
+    setState(() => _analyzing = true);
+    try {
+      final bytes = await photo.readAsBytes();
+      if (!mounted) return;
+      await _model.load();
+      if (!mounted) {
+        _model.close();
+        return;
+      }
+      final result = _model.predict(bytes);
+      setState(() => _analyzing = false);
+      Navigator.push<void>(
+        context,
+        MaterialPageRoute(builder: (_) => ScanResult(result: result)),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _analyzing = false);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(failure)));
+    }
+  }
+
+  @override
+  void dispose() {
+    _model.close();
+    super.dispose();
+  }
 
   Future<void> _pick(ImageSource source, String error) async {
     setState(() => _opening = true);
@@ -39,11 +72,6 @@ class _ScanScreenState extends State<ScanScreen> {
       if (mounted) setState(() => _opening = false);
     }
   }
-
-  void _showResult(bool uncertain) => Navigator.push<void>(
-    context,
-    MaterialPageRoute(builder: (_) => ScanResult(uncertain: uncertain)),
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -69,8 +97,8 @@ class _ScanScreenState extends State<ScanScreen> {
               tr(context, 'Check a leaf', 'پتے کا معائنہ'),
               detail: tr(
                 context,
-                'Use a clear photo of one leaf in good light.',
-                'اچھی روشنی میں ایک پتے کی صاف تصویر لیں۔',
+                'Use a clear photo of one tomato, potato or maize leaf in good light.',
+                'اچھی روشنی میں ٹماٹر، آلو یا مکئی کے ایک پتے کی صاف تصویر لیں۔',
               ),
             ),
             Container(
@@ -116,32 +144,32 @@ class _ScanScreenState extends State<ScanScreen> {
                 errorBuilder: (_, _, _) => FarmNotice(error, warning: true),
               ),
             ),
+            FilledButton.icon(
+              onPressed: _analyzing
+                  ? null
+                  : () => _analyze(
+                      image,
+                      tr(
+                        context,
+                        'Could not analyze the photo. Try a clear JPG or PNG.',
+                        'تصویر کا تجزیہ نہیں ہو سکا۔ واضح JPG یا PNG آزمائیں۔',
+                        listen: false,
+                      ),
+                    ),
+              icon: const Icon(Icons.document_scanner_outlined),
+              label: Text(
+                _analyzing
+                    ? tr(context, 'Analyzing…', 'تجزیہ ہو رہا ہے…')
+                    : tr(context, 'Analyze photo', 'تصویر کا تجزیہ کریں'),
+              ),
+            ),
             OutlinedButton(
-              onPressed: () => setState(() => _image = null),
+              onPressed: _analyzing
+                  ? null
+                  : () => setState(() => _image = null),
               child: Text(tr(context, 'Retake photo', 'دوبارہ تصویر لیں')),
             ),
           ],
-          FarmNotice(
-            tr(context, 'Demo scan', 'نمونہ اسکین'),
-            detail: tr(
-              context,
-              'The model is unavailable. Sample results are unrelated to your photo.',
-              'ماڈل دستیاب نہیں۔ نمونہ نتائج آپ کی تصویر پر مبنی نہیں ہیں۔',
-            ),
-            warning: true,
-          ),
-          FilledButton.tonal(
-            onPressed: () => _showResult(false),
-            child: Text(
-              tr(context, 'View sample result', 'نمونہ نتیجہ دیکھیں'),
-            ),
-          ),
-          OutlinedButton(
-            onPressed: () => _showResult(true),
-            child: Text(
-              tr(context, 'View uncertain result', 'غیر یقینی نتیجہ دیکھیں'),
-            ),
-          ),
         ],
       ),
     );
@@ -149,65 +177,15 @@ class _ScanScreenState extends State<ScanScreen> {
 }
 
 class ScanResult extends StatelessWidget {
-  const ScanResult({super.key, required this.uncertain});
-  final bool uncertain;
+  const ScanResult({super.key, required this.result});
+  final DiseasePrediction result;
 
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(tr(context, 'Scan result', 'اسکین کا نتیجہ'))),
     body: FarmList(
       children: [
-        const SampleNotice(),
-        if (uncertain)
-          FarmNotice(
-            tr(context, 'Not sure about this leaf', 'پتے کی شناخت یقینی نہیں'),
-            detail: tr(
-              context,
-              'Retake the photo in good light, or ask an expert.',
-              'اچھی روشنی میں دوبارہ تصویر لیں یا ماہر سے پوچھیں۔',
-            ),
-            warning: true,
-          )
-        else ...[
-          FarmHeading(
-            tr(context, 'Tomato early blight', 'ٹماٹر کا ارلی بلائٹ'),
-            detail: tr(
-              context,
-              'Example match · 87% confidence',
-              'نمونہ مماثلت · ۸۷٪ اعتماد',
-            ),
-          ),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.eco),
-              title: Text(tr(context, 'Likely cause', 'ممکنہ وجہ')),
-              subtitle: Text(
-                tr(context, 'Fungal leaf disease', 'پتے کی پھپھوندی کی بیماری'),
-              ),
-            ),
-          ),
-          FarmNotice(
-            tr(context, 'Before spraying', 'اسپرے کرنے سے پہلے'),
-            detail: tr(
-              context,
-              'Verify the result with an expert.',
-              'ماہر سے نتیجے کی تصدیق کرائیں۔',
-            ),
-            warning: true,
-          ),
-        ],
-        FilledButton(
-          onPressed: () => Services.shop.openExperts(
-            context,
-            cropId: uncertain ? null : 'tomato',
-          ),
-          child: Text(tr(context, 'Ask an expert', 'ماہر سے پوچھیں')),
-        ),
-        if (!uncertain)
-          OutlinedButton(
-            onPressed: () => Services.shop.openStore(context),
-            child: Text(tr(context, 'Browse farm store', 'زرعی دکان دیکھیں')),
-          ),
+        DiseaseResult(result: result),
         OutlinedButton(
           onPressed: () => Navigator.pop(context),
           child: Text(tr(context, 'Back to scan', 'اسکین پر واپس جائیں')),

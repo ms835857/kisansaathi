@@ -1,24 +1,82 @@
 [
   {
-    "id": "e1",
-    "nameEn": "Sample Expert A",
-    "nameUr": "نمونہ ماہر الف",
-    "specialityEn": "Tomato diseases",
-    "specialityUr": "ٹماٹر کی بیماریاں",
-    "crops": ["tomato", "potato"],
-    "cityEn": "Islamabad",
-    "cityUr": "اسلام آباد",
-    "phone": "0000-0000000"
+    "id": "rawalpindi",
+    "nameEn": "Agriculture Extension — Rawalpindi",
+    "nameUr": "زرعی توسیع — راولپنڈی",
+    "specialityEn": "Punjab Agriculture Department · Crop advice",
+    "specialityUr": "محکمہ زراعت پنجاب · فصلوں سے متعلق مشورہ",
+    "cityEn": "Rawalpindi",
+    "cityUr": "راولپنڈی",
+    "phone": "+92519292058",
+    "crops": [
+      "wheat",
+      "tomato",
+      "potato",
+      "corn"
+    ]
   },
   {
-    "id": "e2",
-    "nameEn": "Sample Expert B",
-    "nameUr": "نمونہ ماہر ب",
-    "specialityEn": "Wheat crop care",
-    "specialityUr": "گندم کی فصل کی دیکھ بھال",
-    "crops": ["wheat"],
-    "cityEn": "Islamabad",
-    "cityUr": "اسلام آباد",
-    "phone": "0000-0000000"
+    "id": "lahore",
+    "nameEn": "Agriculture Extension — Lahore",
+    "nameUr": "زرعی توسیع — لاہور",
+    "specialityEn": "Punjab Agriculture Department · Crop advice",
+    "specialityUr": "محکمہ زراعت پنجاب · فصلوں سے متعلق مشورہ",
+    "cityEn": "Lahore",
+    "cityUr": "لاہور",
+    "phone": "+924299201171",
+    "crops": [
+      "wheat",
+      "tomato",
+      "potato",
+      "corn"
+    ]
+  },
+  {
+    "id": "faisalabad",
+    "nameEn": "Agriculture Extension — Faisalabad",
+    "nameUr": "زرعی توسیع — فیصل آباد",
+    "specialityEn": "Punjab Agriculture Department · Crop advice",
+    "specialityUr": "محکمہ زراعت پنجاب · فصلوں سے متعلق مشورہ",
+    "cityEn": "Faisalabad",
+    "cityUr": "فیصل آباد",
+    "phone": "+92419200755",
+    "crops": [
+      "wheat",
+      "tomato",
+      "potato",
+      "corn"
+    ]
+  },
+  {
+    "id": "multan",
+    "nameEn": "Agriculture Extension — Multan",
+    "nameUr": "زرعی توسیع — ملتان",
+    "specialityEn": "Punjab Agriculture Department · Crop advice",
+    "specialityUr": "محکمہ زراعت پنجاب · فصلوں سے متعلق مشورہ",
+    "cityEn": "Multan",
+    "cityUr": "ملتان",
+    "phone": "+92619200317",
+    "crops": [
+      "wheat",
+      "tomato",
+      "potato",
+      "corn"
+    ]
+  },
+  {
+    "id": "sargodha",
+    "nameEn": "Agriculture Extension — Sargodha",
+    "nameUr": "زرعی توسیع — سرگودھا",
+    "specialityEn": "Punjab Agriculture Department · Crop advice",
+    "specialityUr": "محکمہ زراعت پنجاب · فصلوں سے متعلق مشورہ",
+    "cityEn": "Sargodha",
+    "cityUr": "سرگودھا",
+    "phone": "+92489230252",
+    "crops": [
+      "wheat",
+      "tomato",
+      "potato",
+      "corn"
+    ]
   }
 ]

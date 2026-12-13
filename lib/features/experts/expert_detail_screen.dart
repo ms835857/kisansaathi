@@ -12,19 +12,6 @@ class ExpertDetailScreen extends StatelessWidget {
 
   final Map<String, Object?> expert;
 
-  String? _internationalNumber(String phone) {
-    final digits = phone.replaceAll(RegExp(r'[^0-9]'), '');
-    final national = digits.length == 10
-        ? digits
-        : digits.replaceFirst(
-            RegExp('^(00$expertsCountryCode|$expertsCountryCode|0)'),
-            '',
-          );
-    // A placeholder number should never reach the phone or WhatsApp app.
-    if (!RegExp(r'^[1-9][0-9]{9}$').hasMatch(national)) return null;
-    return '$expertsCountryCode$national';
-  }
-
   Future<void> _openContact(
     BuildContext context,
     Uri? uri,
@@ -50,7 +37,6 @@ class ExpertDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final phone = expert['phone'] as String;
-    final number = _internationalNumber(phone);
     final unavailable = tr(
       context,
       'This contact has no usable number.',
@@ -61,12 +47,8 @@ class ExpertDetailScreen extends StatelessWidget {
       'Could not open the contact link.',
       'رابطے کا لنک نہیں کھل سکا۔',
     );
-    final callUrl = number == null
-        ? null
-        : Uri(scheme: 'tel', path: '+$number');
-    final whatsappUrl = number == null
-        ? null
-        : Uri.https(expertsWhatsAppHost, '/$number');
+    final callUrl = Uri(scheme: 'tel', path: phone);
+    final sourceUrl = Uri.parse(expertsDirectoryUrl);
 
     return SettingsUrduTheme(
       child: Scaffold(
@@ -77,10 +59,6 @@ class ExpertDetailScreen extends StatelessWidget {
         ),
         body: FarmList(
           children: [
-            FarmNotice(
-              tr(context, 'Sample contact', 'نمونہ رابطہ'),
-              warning: true,
-            ),
             const Card(
               color: leaf,
               child: Padding(
@@ -123,8 +101,8 @@ class ExpertDetailScreen extends StatelessWidget {
             ),
             OutlinedButton(
               onPressed: () =>
-                  _openContact(context, whatsappUrl, unavailable, failed),
-              child: Text(tr(context, 'WhatsApp', 'واٹس ایپ')),
+                  _openContact(context, sourceUrl, unavailable, failed),
+              child: Text(tr(context, 'Official directory', 'سرکاری فہرست')),
             ),
           ],
         ),

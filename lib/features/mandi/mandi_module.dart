@@ -1,16 +1,18 @@
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
 import 'mandi_config.dart';
+import 'mandi_chart.dart';
+import 'mandi_rates.dart';
 
 Future<void> initMandi() async {}
 
 final Map<String, WidgetBuilder> mandiRoutes = {
   Routes.mandi: (context) {
-    final argument = ModalRoute.of(context)?.settings.arguments;
+    final argument = ModalRoute.settingsOf(context)?.arguments;
     return MandiScreen(cropId: argument is String ? argument : null);
   },
 };
@@ -24,142 +26,137 @@ class MandiScreen extends StatefulWidget {
 }
 
 class _MandiScreenState extends State<MandiScreen> {
-  late int _crop = mandiCrops.contains(widget.cropId)
-      ? mandiCrops.indexOf(widget.cropId!)
-      : 0;
-  int _city = 0;
-  int _days = 7;
+  late String _crop = mandiCrops.containsKey(widget.cropId)
+      ? widget.cropId!
+      : '';
+  String _city = mandiCities.first;
+  late Future<MandiReport> _rates = loadMandiRates(_city, _crop);
+
+  void _refresh({String? city, String? crop}) => setState(() {
+    _city = city ?? _city;
+    _crop = crop ?? _crop;
+    _rates = loadMandiRates(_city, _crop);
+  });
 
   @override
   Widget build(BuildContext context) {
-    final crops = [
-      tr(context, 'Wheat', 'گندم'),
-      tr(context, 'Tomato', 'ٹماٹر'),
-      tr(context, 'Potato', 'آلو'),
-      tr(context, 'Maize', 'مکئی'),
-    ];
-    final cities = [
-      tr(context, 'Lahore', 'لاہور'),
-      tr(context, 'Islamabad', 'اسلام آباد'),
-      tr(context, 'Multan', 'ملتان'),
-    ];
-    final price = mandiSamplePrices[_crop] + mandiCityOffsets[_city];
-    final values = [
-      if (_days == 30)
-        for (var i = 0; i < 23; i++) price - 510 + i * 5 + (i % 3) * 38,
-      for (final change in mandiSampleChanges) price + change,
-    ];
+    final crops = {
+      '': tr(context, 'All commodities', 'تمام اجناس'),
+      'wheat': tr(context, 'Wheat', 'گندم'),
+      'tomato': tr(context, 'Tomato', 'ٹماٹر'),
+      'potato': tr(context, 'Potato', 'آلو'),
+      'corn': tr(context, 'Maize', 'مکئی'),
+    };
+    final cities = {
+      'rawalpindi': tr(context, 'Rawalpindi', 'راولپنڈی'),
+      'lahore': tr(context, 'Lahore', 'لاہور'),
+      'multan': tr(context, 'Multan', 'ملتان'),
+      'faisalabad': tr(context, 'Faisalabad', 'فیصل آباد'),
+    };
     return Scaffold(
-      appBar: AppBar(title: Text(tr(context, 'Mandi rates', 'منڈی کے نرخ'))),
-      body: FarmList(
-        children: [
-          FarmNotice(
-            tr(
-              context,
-              'Sample data, not live rates',
-              'نمونہ نرخ، موجودہ منڈی کے نرخ نہیں',
-            ),
-            warning: true,
-          ),
-          _filter(
-            tr(context, 'Crop', 'فصل'),
-            crops,
-            _crop,
-            (value) => setState(() => _crop = value),
-          ),
-          _filter(
-            tr(context, 'City', 'شہر'),
-            cities,
-            _city,
-            (value) => setState(() => _city = value),
-          ),
-          FarmNotice(
-            tr(context, 'Latest sample price', 'تازہ نمونہ نرخ'),
-            detail: tr(
-              context,
-              'Rs $price / 40 kg · Up Rs 80',
-              '$price روپے / ۴۰ کلو · ۸۰ روپے زیادہ',
-            ),
-          ),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final days in [7, 30])
-                ChoiceChip(
-                  label: Text(tr(context, '$days days', '$days دن')),
-                  selected: _days == days,
-                  onSelected: (_) => setState(() => _days = days),
-                ),
-            ],
-          ),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  FarmHeading(tr(context, 'Price trend', 'قیمت کا رجحان')),
-                  const SizedBox(height: 16),
-                  SizedBox(
-                    height: 166,
-                    child: LineChart(
-                      LineChartData(
-                        borderData: FlBorderData(show: false),
-                        titlesData: const FlTitlesData(
-                          topTitles: AxisTitles(),
-                          rightTitles: AxisTitles(),
-                          bottomTitles: AxisTitles(),
-                          leftTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              reservedSize: 46,
-                            ),
-                          ),
-                        ),
-                        lineBarsData: [
-                          LineChartBarData(
-                            spots: [
-                              for (var i = 0; i < values.length; i++)
-                                FlSpot(i.toDouble(), values[i].toDouble()),
-                            ],
-                            color: forest,
-                            barWidth: 3,
-                            dotData: FlDotData(show: _days == 7),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Text(
-                    tr(
-                      context,
-                      'PKR per 40 kg · last $_days days',
-                      'روپے فی ۴۰ کلو · گزشتہ $_days دن',
-                    ),
-                  ),
-                ],
-              ),
-            ),
+      appBar: AppBar(
+        title: Text(tr(context, 'Mandi rates', 'منڈی کے نرخ')),
+        actions: [
+          IconButton(
+            tooltip: tr(context, 'Refresh', 'تازہ کریں'),
+            onPressed: () => _refresh(),
+            icon: const Icon(Icons.refresh),
           ),
         ],
       ),
+      body: FutureBuilder<MandiReport>(
+        future: _rates,
+        builder: (context, snapshot) {
+          final report = snapshot.data;
+          final matches = report?.rates;
+          return FarmList(
+            children: [
+              DropdownButtonFormField<String>(
+                initialValue: _city,
+                decoration: InputDecoration(
+                  labelText: tr(context, 'Market', 'منڈی'),
+                ),
+                items: [
+                  for (final city in cities.entries)
+                    DropdownMenuItem(value: city.key, child: Text(city.value)),
+                ],
+                onChanged: (city) {
+                  if (city != null) _refresh(city: city);
+                },
+              ),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final crop in crops.entries)
+                    ChoiceChip(
+                      label: Text(crop.value),
+                      selected: _crop == crop.key,
+                      onSelected: (_) => _refresh(crop: crop.key),
+                    ),
+                ],
+              ),
+              if (snapshot.connectionState == ConnectionState.waiting)
+                const Center(child: CircularProgressIndicator())
+              else if (snapshot.hasError)
+                FarmNotice(
+                  tr(
+                    context,
+                    'Could not load market rates.',
+                    'منڈی کے نرخ لوڈ نہیں ہو سکے۔',
+                  ),
+                  warning: true,
+                )
+              else if (matches == null || matches.isEmpty)
+                FarmNotice(
+                  tr(
+                    context,
+                    'No published rates for this selection.',
+                    'اس انتخاب کے لیے کوئی شائع شدہ نرخ دستیاب نہیں۔',
+                  ),
+                )
+              else
+                for (final rate in matches)
+                  Card(
+                    child: ListTile(
+                      title: Text(rate.commodity),
+                      subtitle: Text(
+                        rate.stale
+                            ? tr(
+                                context,
+                                '${rate.date} · Older report',
+                                '${rate.date} · پرانی رپورٹ',
+                              )
+                            : rate.date,
+                      ),
+                      trailing: Text('${rate.price} ${rate.unit}'),
+                    ),
+                  ),
+              if (snapshot.connectionState == ConnectionState.done &&
+                  report != null &&
+                  report.history.length > 1)
+                MandiChart(
+                  key: ValueKey('$_city/$_crop'),
+                  history: report.history,
+                  unit: report.rates.firstOrNull?.unit,
+                ),
+              TextButton(
+                onPressed: () => launchUrl(
+                  mandiSourceUrl(_city, _crop),
+                  mode: LaunchMode.externalApplication,
+                ),
+                child: Text(
+                  tr(
+                    context,
+                    'AMIS Punjab via MandiOye',
+                    'منڈی اوئے کے ذریعے اے ایم آئی ایس پنجاب',
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
-
-  Widget _filter(
-    String label,
-    List<String> options,
-    int selected,
-    ValueChanged<int> onChange,
-  ) => DropdownButtonFormField<int>(
-    initialValue: selected,
-    decoration: InputDecoration(labelText: label),
-    items: [
-      for (var i = 0; i < options.length; i++)
-        DropdownMenuItem(value: i, child: Text(options[i])),
-    ],
-    onChanged: (value) {
-      if (value != null) onChange(value);
-    },
-  );
 }

@@ -1,13 +1,11 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../../core/routes.dart';
 import '../settings/settings_urdu_theme.dart';
 import 'expert_detail_screen.dart';
+import 'experts_directory.dart';
 
 Future<void> initExperts() async {}
 
@@ -32,14 +30,9 @@ class ExpertsScreen extends StatefulWidget {
 
 class _ExpertsScreenState extends State<ExpertsScreen> {
   // Keep the same load when switching languages rebuilds the screen.
-  late final _experts = _loadExperts();
+  late final _experts = loadExperts();
   String _query = '';
   late String _crop = widget.initialCrop;
-
-  Future<List<Map<String, Object?>>> _loadExperts() async {
-    final json = await rootBundle.loadString('assets/experts/experts.json');
-    return List<Map<String, Object?>>.from(jsonDecode(json) as List<Object?>);
-  }
 
   bool _matchesFilters(Map<String, Object?> expert) {
     final crops = expert['crops'] as List;
@@ -89,8 +82,11 @@ class _ExpertsScreenState extends State<ExpertsScreen> {
             return FarmList(
               children: [
                 FarmNotice(
-                  tr(context, 'Sample contacts', 'نمونہ رابطے'),
-                  warning: true,
+                  tr(
+                    context,
+                    'Punjab Agriculture Extension offices',
+                    'پنجاب کے زرعی توسیعی دفاتر',
+                  ),
                 ),
                 TextField(
                   decoration: InputDecoration(

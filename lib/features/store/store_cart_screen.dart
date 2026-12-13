@@ -4,7 +4,6 @@ import '../../core/farm_ui.dart';
 import '../../core/language.dart';
 import '../settings/settings_urdu_theme.dart';
 import 'store_checkout_screen.dart';
-import 'store_history_screen.dart';
 import 'store_product.dart';
 
 class StoreCartScreen extends StatefulWidget {
@@ -17,16 +16,9 @@ class StoreCartScreen extends StatefulWidget {
 }
 
 class _StoreCartScreenState extends State<StoreCartScreen> {
-  void _checkout() async {
-    final saved = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => StoreCheckoutScreen(cart: widget.cart)),
-    );
-    if (saved != true || !mounted) return;
-    widget.cart.clear();
-    Navigator.of(context).pushReplacement<void, void>(
-      MaterialPageRoute(builder: (_) => const StoreHistoryScreen()),
-    );
-  }
+  void _checkout() => Navigator.of(context).push<void>(
+    MaterialPageRoute(builder: (_) => StoreCheckoutScreen(cart: widget.cart)),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +28,6 @@ class _StoreCartScreenState extends State<StoreCartScreen> {
         appBar: AppBar(title: Text(tr(context, 'Cart', 'خریداری کی ٹوکری'))),
         body: FarmList(
           children: [
-            const SampleNotice(),
             if (cart.isEmpty)
               ListTile(
                 title: Text(
@@ -73,13 +64,11 @@ class _StoreCartScreenState extends State<StoreCartScreen> {
                   ],
                 ),
               ),
-            FarmNotice(
-              tr(context, 'Cart total', 'کل رقم'),
-              detail: storePrice(context, storeCartTotal(cart)),
-            ),
             FilledButton(
               onPressed: cart.isEmpty ? null : _checkout,
-              child: Text(tr(context, 'Checkout', 'آرڈر مکمل کریں')),
+              child: Text(
+                tr(context, 'Continue to retailer', 'فروخت کنندہ کے پاس جائیں'),
+              ),
             ),
           ],
         ),

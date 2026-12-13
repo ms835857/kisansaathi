@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:hive_ce_flutter/hive_flutter.dart';
 
 import '../../core/contracts.dart';
 import '../../core/routes.dart';
 import '../../core/services.dart';
-import 'store_config.dart';
 import 'store_screen.dart';
 
 Future<void> initStore() async {
-  await Hive.openBox<Map>(storeOrdersBox);
   Services.shop = _StoreNavigator();
 }
 

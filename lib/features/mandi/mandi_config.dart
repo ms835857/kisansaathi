@@ -1,4 +1,9 @@
-const mandiCrops = ['wheat', 'tomato', 'potato', 'corn'];
-const mandiSamplePrices = [3400, 4700, 2900, 3100];
-const mandiCityOffsets = [0, 120, 200];
-const mandiSampleChanges = [-370, -300, -320, -185, -210, -80, 0];
+const mandiHost = 'mandioye.com';
+const mandiRequestTimeout = Duration(seconds: 12);
+const mandiCities = ['rawalpindi', 'lahore', 'multan', 'faisalabad'];
+const mandiCrops = {
+  'wheat': 'wheat',
+  'tomato': 'tomato',
+  'potato': 'potato-fresh',
+  'corn': 'maize',
+};

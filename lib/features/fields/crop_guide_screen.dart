@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/farm_ui.dart';
 import '../../core/language.dart';
@@ -110,18 +111,25 @@ class _CropGuideScreenState extends State<CropGuideScreen> {
               Text(tr(context, 'Common diseases', 'عام بیماریاں')),
               for (final disease in crop['diseases'] as List<dynamic>)
                 ListTile(title: Text(_text(context, disease))),
-              Text(tr(context, 'Care tasks', 'دیکھ بھال کے کام')),
+              if ((crop['tasks'] as List<dynamic>).isNotEmpty)
+                Text(tr(context, 'Care tasks', 'دیکھ بھال کے کام')),
               for (final task in crop['tasks'] as List<dynamic>)
                 ListTile(title: Text(_text(context, task))),
               FilledButton(
                 onPressed: () => Navigator.pushNamed(context, Routes.schedule),
                 child: Text(tr(context, 'Open schedule', 'شیڈول کھولیں')),
               ),
-              Text(
-                tr(
-                  context,
-                  'Source: Punjab Agriculture Department',
-                  'ماخذ: محکمہ زراعت پنجاب',
+              TextButton(
+                onPressed: () => launchUrl(
+                  Uri.parse(crop['source'] as String),
+                  mode: LaunchMode.externalApplication,
+                ),
+                child: Text(
+                  tr(
+                    context,
+                    'Punjab Agriculture Department',
+                    'محکمہ زراعت پنجاب',
+                  ),
                 ),
               ),
             ],

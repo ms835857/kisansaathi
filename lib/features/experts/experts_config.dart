@@ -1,2 +1,3 @@
-const expertsCountryCode = '92';
-const expertsWhatsAppHost = 'wa.me';
+const expertsDirectoryUrl =
+    'https://agripunjab.punjab.gov.pk/AgricultralExtension';
+const expertsRequestTimeout = Duration(seconds: 8);
