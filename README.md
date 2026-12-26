@@ -1,19 +1,19 @@
-# kisansaathi
+# KisanSaathi
 
-A new Flutter project.
+KisanSaathi is an Android semester project for farm management. The app brings field records, task schedules, market rates and crop health tools into one bilingual interface.
 
-Required Flutter version: 3.47.6 (Dart 3.13.5)
+**Built with Flutter, Dart and Android**
 
-## Getting Started
+## Getting started
 
-This project is a starting point for a Flutter application.
+Use Flutter 3.47.6 with Dart 3.13.5. Run `flutter pub get`, `flutter test` and `flutter run` on an Android test device. See `00_TEAM_GUIDE.md` for setup and team roles.
 
-A few resources to get you started if this is your first Flutter project:
+Respect feature ownership. Treat model output as educational and keep test identities separate from real farm records.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+[Team guide and contributor roles](00_TEAM_GUIDE.md)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Project guide
+
+[Project brief](PRD.md) · [Run locally](docs/RUNBOOK.md) · [Architecture](docs/ARCHITECTURE.md) · [Review status](PROJECT_STATUS.md)
+
+![Select a field → Review tasks → Check the schedule](docs/media/workflow.png)
