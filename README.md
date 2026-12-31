@@ -17,3 +17,6 @@ Respect feature ownership. Treat model output as educational and keep test ident
 [Project brief](PRD.md) · [Run locally](docs/RUNBOOK.md) · [Architecture](docs/ARCHITECTURE.md) · [Review status](PROJECT_STATUS.md)
 
 ![Select a field → Review tasks → Check the schedule](docs/media/workflow.png)
+
+
+For a similar ordering flow or a checkout bug, see my [mobile app development and testing checklist](https://devhandyman.pages.dev/mobile-app-development).
